@@ -7,6 +7,35 @@ Open `index.html`, `brundage.html` or `sunvalley.html` in any browser. Each page
 ## How it stays current
 `.github/workflows/update.yml` runs `update.py` three times a day on GitHub. It fetches the data, rebuilds and publishes a page per hill, and adds that day's forecast to `log/<hill>-24h.json` for the scorecard. To run it by hand: `python3 update.py` (Python 3.9+, nothing to install).
 
+## How the odds are made
+Four weather models (GFS, ECMWF, ECMWF's AI model AIFS, GEM), each run many times. Their average water is scaled to the snow station using past winters, then a rule turns it into the chance of 3, 6 or 12 inches in 24 hours. The rule comes from NOAA's GEFS forecasts over six winters (2020-21 to 2025-26) and was graded on winters it hadn't seen (`backtest/odds.py`).
+
+How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfect):
+
+| Days ahead | Bogus | Brundage | Sun Valley |
+|---|---|---|---|
+| 1-3 | 26% | 31% | 40% |
+| 4-6 | 12% | 21% | 28% |
+| 7-9 | 7% | 6% | 11% |
+| 10-12 | 2% (within noise) | 4% | 5% |
+| 13-14 | none | none | none (within noise) |
+
+- Past day 3 the odds stop at what the boldest test calls actually delivered. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
+- The rule was tested on GEFS alone. Feeding it all four models should help, because the blend matched the station better this fall, but that combination has no winter-long test yet. `log/` keeps both the tested odds and the plain share of model runs so they can be compared.
+- 12-inch odds rest on very few storms, above all at Sun Valley. Treat them as rough.
+- AIFS was added because it improved the blend at every range tested out to 8 days, October 1 to December 20, 2026 (`backtest/results-models.txt`). Its own record is short: one fall, plus one full winter for scaling.
+- Scaling by past winters beat the old 90-day method for GFS, ECMWF and GEM.
+- NOAA's National Blend scored badly in the same check, but its archived files may not have been read correctly, so it was left out and not judged.
+
+## Model check panel
+Compares our model runs with the Weather Service (tomorrow through three days out) and HRRR (tomorrow only), and shows each model's snow for days 4 to 10. These don't change the odds. Missing sources drop out of the table.
+
+## Coast rule trial
+Adding wind, pressure trend and station temperature to the Oregon/Washington rule cut its error by a further 1 to 2 points at all three hills (`backtest/gated.py`). Used as an on/off gate it was right slightly more often but threw away 7 to 21 real powder windows per hill, so it's a blend, shown as a trial beside the old rule. No archive of past snow levels was available, so station temperature stands in.
+
+## Grading
+`verify.py` grades the frozen forecasts in `log/` against the station and writes `log/scores.md`. Full records start December 21, 2026; earlier forecasts can't be recovered. To measure how much lower the settling station reads than the resort, add `stakes/<hill>.csv` with lines like `2026-12-26,7`.
+
 ## How snow is counted
 `snow24.py` takes the most new snow in any 24 hours from hourly USDA station readings, credited to the day the 24 hours end. One-hour spikes and readings too fluffy to be snow (over 20 inches per inch of water) are thrown out. Depth sensors drop out most in heavy snow, so gaps up to 24 hours are bridged using USDA's checked daily depths. At Brundage, skipping them hid the snowiest days.
 
@@ -47,8 +76,7 @@ Five buoys (46005, 46002, 46089, 46050, 46029), using each day's peak waves and 
 Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun Valley in `-537`.
 
 ## Known limits
-- The forecast has no track record yet. The scorecard starts December 21, 2026.
-- Precipitation is scaled to match the snow station over the last 90 days, a rough correction.
+- The live page has no track record yet. The scorecard starts December 21, 2026, and the odds changed method on December 22.
 - Snow is the station's gain in depth, which settles, so it usually reads lower than the resort's report.
 - A storm that runs past midnight can count on both days in the scorecard table. The season total counts it once.
 - Open-Meteo's free service is for non-commercial use. Check its terms before this goes commercial.
@@ -56,5 +84,5 @@ Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun 
 ## Adding another hill
 1. Find the nearest SNOTEL station at a similar elevation, and check how far back its hourly depth goes.
 2. Add the station number where `backtest.py`, `calibrate.py` and `nearterm.py` list 978, 370 and 537.
-3. Run the tests: `cd backtest && pip install numpy pandas && export STATION=<number> && python3 fetch.py && ./get.sh`, then `normals.py`, `calibrate.py`, `backtest.py`, `nearterm.py` and `longrange.py`.
+3. Run the tests: `cd backtest && pip install numpy pandas && export STATION=<number> && python3 fetch.py && ./get.sh`, then `normals.py`, `calibrate.py`, `backtest.py`, `nearterm.py`, `gated.py` (after `nearterm.py`) and `longrange.py`. For the odds, add the hill's coordinates to `fetch_gefs.py` and `fetch_runs.py`, refetch, then run `odds.py` for each station and `odds.py join`.
 4. Add an entry to `hills.json` with that hill's own results. It builds to `<slug>.html` and joins the buttons at the top.

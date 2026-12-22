@@ -42,40 +42,41 @@ def scale(F):
     F = F.reindex(days); m, sd = F[tr].mean(), F[tr].std(); z = (F - m) / sd
     return z.mean(axis=1).where(z.notna().sum(axis=1) >= 2), m, sd
 zw, m, sd = scale(W); zp, pm, ps = scale(P)
-print("usual peak ft\n", m.round(1).to_dict(), "\nspread\n", sd.round(1).to_dict())
-for in_ in (6, 3):
-    y = (fut >= in_).astype(float).where(fut.notna()); k = zw.notna() & zp.notna() & y.notna(); a, b = k & tr, k & ~tr
-    print(f"\n== {in_} in day within the next 1-3 days: normal {y[a].mean():.1%} older, {y[b].mean():.1%} newer; {int(a.sum())}/{int(b.sum())} days")
-    for nm, X in {"waves": zw, "pressure": zp, "waves+pressure": pd.concat([zw, zp], axis=1)}.items():
-        X = pd.DataFrame(X); f = logit(X[a].values, y[a].values); p = f(X[b].values); yb = y[b].values
-        base = np.mean((y[a].mean() - yb) ** 2); wb = win[b].values; u = np.unique(wb); A = auc(p, yb)
-        boot = []
-        for _ in range(1000):
-            j = np.concatenate([np.flatnonzero(wb == q) for q in rng.choice(u, len(u))]); boot.append(auc(p[j], yb[j]))
-        print(f"  {nm:15s} graded on newer winters: ranking score {A:.3f} (0.5 = coin flip, 95% {np.percentile(boot,2.5):.2f}-{np.percentile(boot,97.5):.2f}), "
-              f"error cut vs normal {1 - np.mean((p - yb) ** 2) / base:+.1%}")
-    print("  by coast-wave level (cuts from older winters)")
-    cut = zw[a].quantile([.5, .8, .93]).tolist(); g = pd.cut(zw, [-9, *cut, 99], labels=["calm half", "50-80%", "80-93%", "top 7%"])
-    print(pd.DataFrame({"older n": y[a].groupby(g[a], observed=False).size(), "older": y[a].groupby(g[a], observed=False).mean().round(3),
-        "newer n": y[b].groupby(g[b], observed=False).size(), "newer": y[b].groupby(g[b], observed=False).mean().round(3)}).to_string(), "\n  cuts", np.round(cut, 2))
-    for lag in (1, 2, 3):
-        yl = (new.shift(-lag).reindex(days) >= in_).astype(float); hi = zw >= cut[1]
-        print(f"  exactly {lag} day(s) later: high coast waves (top 20%) {yl[k & hi].mean():.1%} vs other days {yl[k & ~hi].mean():.1%}")
-    for b_ in IDS:
-        q = W[b_].reindex(days); c = q.notna() & y.notna(); print(f"  {b_} alone: ranking score older {auc(q[c&tr].values,y[c&tr].values):.3f} newer {auc(q[c&~tr].values,y[c&~tr].values):.3f}")
+if __name__ == "__main__":
+    print("usual peak ft\n", m.round(1).to_dict(), "\nspread\n", sd.round(1).to_dict())
+    for in_ in (6, 3):
+        y = (fut >= in_).astype(float).where(fut.notna()); k = zw.notna() & zp.notna() & y.notna(); a, b = k & tr, k & ~tr
+        print(f"\n== {in_} in day within the next 1-3 days: normal {y[a].mean():.1%} older, {y[b].mean():.1%} newer; {int(a.sum())}/{int(b.sum())} days")
+        for nm, X in {"waves": zw, "pressure": zp, "waves+pressure": pd.concat([zw, zp], axis=1)}.items():
+            X = pd.DataFrame(X); f = logit(X[a].values, y[a].values); p = f(X[b].values); yb = y[b].values
+            base = np.mean((y[a].mean() - yb) ** 2); wb = win[b].values; u = np.unique(wb); A = auc(p, yb)
+            boot = []
+            for _ in range(1000):
+                j = np.concatenate([np.flatnonzero(wb == q) for q in rng.choice(u, len(u))]); boot.append(auc(p[j], yb[j]))
+            print(f"  {nm:15s} graded on newer winters: ranking score {A:.3f} (0.5 = coin flip, 95% {np.percentile(boot,2.5):.2f}-{np.percentile(boot,97.5):.2f}), "
+                  f"error cut vs normal {1 - np.mean((p - yb) ** 2) / base:+.1%}")
+        print("  by coast-wave level (cuts from older winters)")
+        cut = zw[a].quantile([.5, .8, .93]).tolist(); g = pd.cut(zw, [-9, *cut, 99], labels=["calm half", "50-80%", "80-93%", "top 7%"])
+        print(pd.DataFrame({"older n": y[a].groupby(g[a], observed=False).size(), "older": y[a].groupby(g[a], observed=False).mean().round(3),
+            "newer n": y[b].groupby(g[b], observed=False).size(), "newer": y[b].groupby(g[b], observed=False).mean().round(3)}).to_string(), "\n  cuts", np.round(cut, 2))
+        for lag in (1, 2, 3):
+            yl = (new.shift(-lag).reindex(days) >= in_).astype(float); hi = zw >= cut[1]
+            print(f"  exactly {lag} day(s) later: high coast waves (top 20%) {yl[k & hi].mean():.1%} vs other days {yl[k & ~hi].mean():.1%}")
+        for b_ in IDS:
+            q = W[b_].reindex(days); c = q.notna() & y.notna(); print(f"  {b_} alone: ranking score older {auc(q[c&tr].values,y[c&tr].values):.3f} newer {auc(q[c&~tr].values,y[c&~tr].values):.3f}")
 
-# Weights for the live page: the older-winter fit, exactly as graded above.
-import json
-out = {"ids": IDS, "wave": {b: [round(m[b], 2), round(sd[b], 2)] for b in IDS}, "pres": {b: [round(pm[b], 1), round(ps[b], 2)] for b in IDS}}
-X = pd.concat([zw, zp], axis=1)
-print("\n== live rule, newer winters only ==")
-for in_ in (6, 3):
-    y = (fut >= in_).astype(float).where(fut.notna()); k = X.notna().all(axis=1) & y.notna(); a, b = k & tr, k & ~tr
-    f = logit(X[a].values, y[a].values); z0 = f(np.zeros((1, 2)))[0]; L = lambda q: np.log(q / (1 - q)); c0 = L(z0)
-    out[f"w{in_}"] = [round(float(v), 4) for v in (c0, L(f(np.array([[1., 0]]))[0]) - c0, L(f(np.array([[0, 1.]]))[0]) - c0)]
-    p = pd.Series(f(X[b].values), index=y[b].index); g = pd.cut(p, p.quantile([0, .25, .5, .75, .9, 1]).values, include_lowest=True)
-    print(in_, "in\n", pd.DataFrame({"days": p.groupby(g, observed=False).size(), "said": p.groupby(g, observed=False).mean().round(3), "happened": y[b].groupby(g, observed=False).mean().round(3)}).to_string())
-    out[f"normal{in_}"] = round(float(y[b].mean()), 3)
-    if in_ == 6:
-        q = p.quantile([.25, .9]).values; out["low"] = [round(float(q[0]), 3), round(float(y[b][p <= q[0]].mean()), 3)]; out["high"] = [round(float(q[1]), 3), round(float(y[b][p >= q[1]].mean()), 3)]
-(B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "537": "coast_sunvalley.json"}[B.STATION]).write_text(json.dumps(out, indent=1) + "\n"); print(out)
+    # Weights for the live page: the older-winter fit, exactly as graded above.
+    import json
+    out = {"ids": IDS, "wave": {b: [round(m[b], 2), round(sd[b], 2)] for b in IDS}, "pres": {b: [round(pm[b], 1), round(ps[b], 2)] for b in IDS}}
+    X = pd.concat([zw, zp], axis=1)
+    print("\n== live rule, newer winters only ==")
+    for in_ in (6, 3):
+        y = (fut >= in_).astype(float).where(fut.notna()); k = X.notna().all(axis=1) & y.notna(); a, b = k & tr, k & ~tr
+        f = logit(X[a].values, y[a].values); z0 = f(np.zeros((1, 2)))[0]; L = lambda q: np.log(q / (1 - q)); c0 = L(z0)
+        out[f"w{in_}"] = [round(float(v), 4) for v in (c0, L(f(np.array([[1., 0]]))[0]) - c0, L(f(np.array([[0, 1.]]))[0]) - c0)]
+        p = pd.Series(f(X[b].values), index=y[b].index); g = pd.cut(p, p.quantile([0, .25, .5, .75, .9, 1]).values, include_lowest=True)
+        print(in_, "in\n", pd.DataFrame({"days": p.groupby(g, observed=False).size(), "said": p.groupby(g, observed=False).mean().round(3), "happened": y[b].groupby(g, observed=False).mean().round(3)}).to_string())
+        out[f"normal{in_}"] = round(float(y[b].mean()), 3)
+        if in_ == 6:
+            q = p.quantile([.25, .9]).values; out["low"] = [round(float(q[0]), 3), round(float(y[b][p <= q[0]].mean()), 3)]; out["high"] = [round(float(q[1]), 3), round(float(y[b][p >= q[1]].mean()), 3)]
+    (B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "537": "coast_sunvalley.json"}[B.STATION]).write_text(json.dumps(out, indent=1) + "\n"); print(out)

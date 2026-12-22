@@ -1,0 +1,80 @@
+== This season's forecasts as issued, Oct 1 to Dec 20, 2026, three hills. Error cut = share of daily water variance explained (1 = perfect, 0 = no better than the average day)
+
+0-0 days ahead (79 days, 237 forecasts, usual ratio gauge/model GFS 1.42, ECMWF 1.28, GEM 1.10, AIFS 1.39, HRRR 1.24)
+  GFS                    match r 0.76  error cut +0.55
+  ECMWF                  match r 0.69  error cut +0.44
+  GEM                    match r 0.64  error cut +0.27
+  AIFS                   match r 0.81  error cut +0.66
+  HRRR                   match r 0.71  error cut +0.37
+  now: GFS+ECMWF+GEM     match r 0.77  error cut +0.58
+  now + AIFS             match r 0.79  error cut +0.62  change +0.039 (95% +0.013 to +0.068)
+  ECMWF+AIFS             match r 0.78  error cut +0.60  change +0.014 (95% -0.042 to +0.062)
+  now + HRRR             match r 0.80  error cut +0.63  change +0.051 (95% -0.013 to +0.122)
+  now + AIFS + HRRR      match r 0.81  error cut +0.66  change +0.073 (95% +0.007 to +0.144)
+
+1-2 days ahead (80 days, 474 forecasts, usual ratio gauge/model GFS 1.32, ECMWF 1.35, GEM 1.03, AIFS 1.43, NBM 3.32)
+  GFS                    match r 0.66  error cut +0.31
+  ECMWF                  match r 0.70  error cut +0.46
+  GEM                    match r 0.63  error cut +0.28
+  AIFS                   match r 0.75  error cut +0.56
+  NBM                    match r -0.01  error cut -1.58
+  now: GFS+ECMWF+GEM     match r 0.73  error cut +0.51
+  now + AIFS             match r 0.75  error cut +0.55  change +0.043 (95% +0.020 to +0.086)
+  ECMWF+AIFS             match r 0.75  error cut +0.55  change +0.039 (95% -0.026 to +0.137)
+  now + NBM              match r 0.65  error cut +0.40  change -0.106 (95% -0.168 to +0.030)
+  now + AIFS + NBM       match r 0.69  error cut +0.47  change -0.038 (95% -0.094 to +0.093)
+
+3-5 days ahead (80 days, 708 forecasts, usual ratio gauge/model GFS 1.51, ECMWF 1.39, GEM 1.16, AIFS 1.36, NBM 1.64)
+  GFS                    match r 0.48  error cut -0.04
+  ECMWF                  match r 0.55  error cut +0.17
+  GEM                    match r 0.47  error cut +0.01
+  AIFS                   match r 0.64  error cut +0.39
+  NBM                    match r 0.14  error cut -0.93
+  now: GFS+ECMWF+GEM     match r 0.61  error cut +0.34
+  now + AIFS             match r 0.65  error cut +0.41  change +0.070 (95% +0.050 to +0.100)
+  ECMWF+AIFS             match r 0.63  error cut +0.37  change +0.038 (95% -0.065 to +0.121)
+  now + NBM              match r 0.58  error cut +0.31  change -0.022 (95% -0.084 to +0.058)
+  now + AIFS + NBM       match r 0.62  error cut +0.38  change +0.043 (95% -0.010 to +0.122)
+
+6-8 days ahead (80 days, 702 forecasts, usual ratio gauge/model GFS 1.48, ECMWF 1.35, GEM 1.14, AIFS 1.23, NBM 1.40)
+  GFS                    match r 0.22  error cut -0.57
+  ECMWF                  match r 0.21  error cut -0.48
+  GEM                    match r 0.22  error cut -0.69
+  AIFS                   match r 0.34  error cut -0.07
+  NBM                    match r 0.32  error cut -0.09
+  now: GFS+ECMWF+GEM     match r 0.29  error cut -0.11
+  now + AIFS             match r 0.34  error cut +0.00  change +0.114 (95% +0.095 to +0.146)
+  ECMWF+AIFS             match r 0.33  error cut -0.03  change +0.081 (95% -0.028 to +0.177)
+  now + NBM              match r 0.34  error cut +0.00  change +0.114 (95% +0.065 to +0.169)
+  now + AIFS + NBM       match r 0.37  error cut +0.06  change +0.175 (95% +0.126 to +0.230)
+
+10-14 days ahead (80 days, 960 forecasts, usual ratio gauge/model GFS 1.34, ECMWF 1.39, AIFS 1.16)
+  GFS                    match r 0.01  error cut -1.26
+  ECMWF                  match r 0.17  error cut -0.58
+  AIFS                   match r 0.11  error cut -0.60
+
+== Correcting wet/dry models: which factor best predicts the next 16 days' water? (short-range record, Nov-Apr, forecasts made every 8 days)
+  GFS   Bogus       gauge/model by winter 2021: 1.21  2023: 1.16  2024: 1.35  2025: 1.37  2026: 1.87
+  GFS   Brundage    gauge/model by winter 2021: 0.88  2023: 0.95  2024: 1.05  2025: 1.11  2026: 1.20
+  GFS   Sun Valley  gauge/model by winter 2021: 1.02  2023: 0.97  2024: 1.00  2025: 1.22  2026: 0.92
+    GFS   none                         16-day miss 0.47 in  daily squared error 0.338  (n=264)
+    GFS   last 90 days (now)           16-day miss 0.51 in  daily squared error 0.400  (n=264)
+    GFS   all past winters             16-day miss 0.43 in  daily squared error 0.335  (n=264)
+    GFS   half and half                16-day miss 0.44 in  daily squared error 0.354  (n=264)
+    GFS   winters, nudged by 90 days   16-day miss 0.43 in  daily squared error 0.352  (n=264)
+  ECMWF Bogus       gauge/model by winter 2023: 1.60  2024: 1.47  2025: 1.15  2026: 1.17
+  ECMWF Brundage    gauge/model by winter 2023: 1.20  2024: 1.50  2025: 1.53  2026: 1.57
+  ECMWF Sun Valley  gauge/model by winter 2023: 0.73  2024: 0.73  2025: 0.88  2026: 0.65
+    ECMWF none                         16-day miss 0.73 in  daily squared error 0.443  (n=135)
+    ECMWF last 90 days (now)           16-day miss 0.59 in  daily squared error 0.445  (n=135)
+    ECMWF all past winters             16-day miss 0.53 in  daily squared error 0.438  (n=135)
+    ECMWF half and half                16-day miss 0.55 in  daily squared error 0.429  (n=135)
+    ECMWF winters, nudged by 90 days   16-day miss 0.54 in  daily squared error 0.431  (n=135)
+  GEM   Bogus       gauge/model by winter 2023: 1.21  2024: 1.32  2025: 1.19
+  GEM   Brundage    gauge/model by winter 2023: 0.69  2024: 0.80  2025: 0.76
+  GEM   Sun Valley  gauge/model by winter 2023: 0.99  2024: 1.25  2025: 1.12
+    GEM   none                         16-day miss 0.68 in  daily squared error 0.564  (n=159)
+    GEM   last 90 days (now)           16-day miss 0.56 in  daily squared error 0.481  (n=159)
+    GEM   all past winters             16-day miss 0.47 in  daily squared error 0.431  (n=159)
+    GEM   half and half                16-day miss 0.50 in  daily squared error 0.450  (n=159)
+    GEM   winters, nudged by 90 days   16-day miss 0.51 in  daily squared error 0.452  (n=159)

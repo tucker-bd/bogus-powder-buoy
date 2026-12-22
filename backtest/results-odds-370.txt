@@ -1,0 +1,42 @@
+== Brundage: GEFS gauge/model by winter 2020: 1.19 2021: 1.09 2022: 1.20 2023: 1.11 2024: 1.35 2025: 1.43; factors used {'gfs05': np.float64(1.23), 'ecmwf_ifs025': np.float64(1.48), 'gem_global': np.float64(0.76), 'ecmwf_aifs025': np.float64(1.41)}
+ 3 in: normal day 30.1%
+   days 0-0: error cut +42.8% (95% +30.3% to +56.5%)  highest odds given 99%
+   days 1-3: error cut +42.1% (95% +35.2% to +47.2%)  highest odds given 99%
+   days 4-6: error cut +28.6% (95% +22.8% to +35.2%)  highest odds given 97%
+   days 7-9: error cut +14.0% (95% +10.1% to +17.3%)  highest odds given 85%
+   days 10-12: error cut +5.9% (95% +1.5% to +10.5%)  highest odds given 66%
+   days 13-14: error cut +1.3% (95% -0.6% to +3.5%)  highest odds given 59%
+ 6 in: normal day 13.7%
+   days 0-0: error cut +34.6% (95% +12.6% to +46.9%)  highest odds given 93%
+   days 1-3: error cut +31.3% (95% +23.2% to +41.7%)  highest odds given 92%
+   days 4-6: error cut +20.6% (95% +13.4% to +26.9%)  highest odds given 86%
+   days 7-9: error cut +6.4% (95% +3.1% to +9.9%)  highest odds given 63%
+   days 10-12: error cut +4.1% (95% +1.6% to +6.6%)  highest odds given 38%
+   days 13-14: error cut +0.7% (95% -1.9% to +2.4%)  highest odds given 35%
+   when it said... (days 0-9)
+                     n  said  happened
+     p                                
+     (0.0, 0.05]  1303  0.02      0.01
+     (0.05, 0.1]   627  0.07      0.08
+     (0.1, 0.2]    663  0.14      0.17
+     (0.2, 0.35]   357  0.26      0.28
+     (0.35, 0.5]   153  0.41      0.38
+     (0.5, 1.0]    170  0.66      0.60
+   when it said... (days 10-14)
+                    n  said  happened
+     p                               
+     (0.0, 0.05]   48  0.04      0.02
+     (0.05, 0.1]  353  0.08      0.09
+     (0.1, 0.2]   912  0.14      0.14
+     (0.2, 0.35]  278  0.24      0.21
+     (0.35, 0.5]    4  0.37      0.50
+ 12 in: normal day 1.8%
+   days 0-0: error cut +25.8% (95% -1.1% to +38.8%)  highest odds given 55%
+   days 1-3: error cut +12.2% (95% +3.3% to +19.0%)  highest odds given 45%
+   days 4-6: error cut +4.9% (95% +1.4% to +7.6%)  highest odds given 29%
+   days 7-9: error cut +0.4% (95% -1.0% to +2.4%)  highest odds given 12%
+   days 10-12: error cut +0.1% (95% -1.3% to +1.4%)  highest odds given 6%
+   days 13-14: error cut +0.8% (95% -0.6% to +2.0%)  highest odds given 7%
+ 6 in at least once, days 0-2: normal 21%, error cut +41.2% (95% +32.5% to +50.7%), odds given 0% to 95%
+ 6 in at least once, days 3-9: normal 43%, error cut +23.4% (95% +16.4% to +30.4%), odds given 3% to 94%
+ 6 in at least once, days 10-15: normal 38%, error cut +5.4% (95% -0.3% to +11.5%), odds given 9% to 76%
