@@ -3,16 +3,25 @@ Run: python3 verify.py   (update.py also calls it) -> log/scores.json and log/sc
 Kept per hill in log/: <hill>-full.json   first forecast of each day, frozen: tested odds, raw model share, Weather Service, HRRR, coast buoys
                        <hill>-obs.json    most new snow in any 24 hours ending each day, from the station
 Optional: stakes/<hill>.csv with lines like 2026-12-26,7 (resort's 24-hour report) to measure how much lower the settling station reads."""
-import csv, datetime as dt, json, pathlib, statistics as st
+import csv, datetime as dt, hashlib, json, pathlib, statistics as st
 ROOT = pathlib.Path(__file__).parent; LOG = ROOT / "log"; LEVELS = (3, 6, 12)
 def load(p): return json.loads(p.read_text()) if p.exists() else {}
 def dump(p, o): p.write_text("{\n" + ",\n".join(f"{json.dumps(k)}:{json.dumps(v, separators=(',', ':'))}" for k, v in sorted(o.items())) + "\n}\n")
+
+def rule(h, fc):
+    """Short code for how the odds were made: the rule, the scaling and which models answered."""
+    return hashlib.sha256(json.dumps([h["odds"], h["wet"], h["snotel"], sorted(fc["used"])], sort_keys=True).encode()).hexdigest()[:10]
+
+def yesterday(h, today, fc):
+    """{day: [3, 6, 12 in odds]} from yesterday's first forecast. None if it was made another way, so a change in method never shows up as a change in the weather."""
+    r = load(LOG / f"{h['slug']}-full.json").get((today - dt.timedelta(1)).isoformat())
+    return {d: v[:3] for d, v in r["days"].items()} if r and r.get("rule") == rule(h, fc) else None
 
 def keep(h, today, D, snow):
     f = LOG / f"{h['slug']}-full.json"; log = load(f); t = today.isoformat(); s = D.get("spread") or {}; c = D.get("coast")
     if t not in log:
         log[t] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "days": {x["d"]: [*x["p"].values(), *x["raw"].values()] for x in D["fc"]["days"]},
-                  "water_only_6in": {x["d"]: x["before"]["6"] for x in D["fc"]["days"]}, "models": D["fc"]["used"], "range3": s.get("range3"), "nws3": s.get("nws3"), "hrrr1": (s.get("tomorrow") or {}).get("hrrr"),
+                  "water_only_6in": {x["d"]: x["before"]["6"] for x in D["fc"]["days"]}, "models": D["fc"]["used"], "rule": rule(h, D["fc"]), "range3": s.get("range3"), "nws3": s.get("nws3"), "hrrr1": (s.get("tomorrow") or {}).get("hrrr"),
                   "coast": [c["rows"][-1]["p"]["6"], (c.get("trial") or {}).get("p")] if c else None}
         dump(f, log)
     f = LOG / f"{h['slug']}-obs.json"; obs = load(f); obs.update({r["d"]: r["new"] for r in snow if r.get("new") is not None}); dump(f, obs)

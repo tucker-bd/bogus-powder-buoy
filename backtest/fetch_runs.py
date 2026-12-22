@@ -35,6 +35,7 @@ def cells(model, ny, nx):
         s, west = map(float, re.search(r"BBOX\[([-\d.]+),\s*([-\d.]+)", w).groups()); x0, y0 = g.transform(west, s); d = GRID[model]
         return {h: tuple(round((v - o) / d) for v, o in zip(g.transform(lo, la)[::-1], (y0, x0))) for h, (la, lo) in HILLS.items()}
     if model == "ncep_gfs013": la0, dy, dx = -89.912125, 2 * 89.912125 / (ny - 1), 360 / nx
+    elif model == "dwd_icon": la0, dy, dx = -90.0, .125, .125          # 2879 columns, one short of a full circle
     else: la0, dy, dx = -90.0, 180 / (ny - 1), 360 / nx
     return {h: (round((la - la0) / dy), round((lo + 180) / dx) % nx) for h, (la, lo) in HILLS.items()}
 
@@ -63,7 +64,7 @@ def stitched(model):
     ks = [k for k in keys(f"data/{model}/precipitation/chunk_")]
     def one(k):
         n = int(re.search(r"chunk_(\d+)", k)[1]); r = rd(k)
-        if len(r.shape) == 2: (ny, nx), T = {4718592: (1536, 3072), 1038240: (721, 1440), 2882400: (1201, 2400)}[r.shape[0]], r.shape[1]
+        if len(r.shape) == 2: (ny, nx), T = {4718592: (1536, 3072), 1038240: (721, 1440), 2882400: (1201, 2400), 4148639: (1441, 2879)}[r.shape[0]], r.shape[1]
         else: ny, nx, T = r.shape
         c = idx or idx.update(cells(model, ny, nx)) or idx; t0 = n * L * dtm; out = {}
         for h, (i, j) in c.items():

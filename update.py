@@ -5,7 +5,7 @@ from zoneinfo import ZoneInfo
 import snow24, verify
 
 ROOT = pathlib.Path(__file__).parent
-MODELS = {"gfs05": "GFS (US)", "ecmwf_ifs025": "ECMWF (Europe)", "ecmwf_aifs025": "AIFS (Europe's AI)", "gem_global": "GEM (Canada)"}
+MODELS = {"gfs05": "GFS (US)", "ncep_aigefs025": "AIGEFS (US AI)", "ecmwf_ifs025": "ECMWF (Europe)", "ecmwf_aifs025": "AIFS (Europe's AI)", "gem_global": "GEM (Canada)"}
 LEVELS = (3, 6, 12)
 SPANS = ((0, 3), (3, 10), (10, 16))
 
@@ -264,12 +264,13 @@ def main():
         if h.get("coast") and (today.month >= 11 or (today.month, today.day) <= (4, 12)):   # tested Nov 1 - Apr 12 only
             D["coast"] = part("coast buoys", lambda: coast(h, snow, temp))
         hi = part("HRRR", lambda: hrrr(h, today)); D["spread"] = spread(D["fc"], D["nws"], hi, today)
+        D["was"] = verify.yesterday(h, today, D["fc"])
         D["score"] = score(h, today, D["fc"], snow); verify.keep(h, today, D, snow); D["grade"] = part("grades", lambda: verify.grade(h["slug"])); D["snow"] = snow[-45:]
         D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]}
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]
         blob = json.dumps(D, separators=(",", ":")).replace("<", "\\u003c")
-        page = tpl.replace("__HILL__", h["name"]).replace("__SHORT__", h["short"]).replace("__WINTERS__", str(h["winters"])).replace("__FEET__", f"{h['snotel_ft']:,}").replace("__STATION__", h["station"].split(" station")[0]).replace("/*DATA*/null", blob)
+        page = tpl.replace("__HILL__", h["name"]).replace("__SHORT__", h["short"]).replace("__SNOWIEST__", h["snowiest"]).replace("__WINTERS__", str(h["winters"])).replace("__FEET__", f"{h['snotel_ft']:,}").replace("__STATION__", h["station"].split(" station")[0]).replace("/*DATA*/null", blob)
         (ROOT / page_of(i, h)).write_text(page); ok = True; print(h["slug"], "ok", "missing:", D["missing"] or "none")
     sys.exit(0 if ok else 1)
 

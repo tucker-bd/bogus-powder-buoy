@@ -8,7 +8,7 @@ Open `index.html`, `brundage.html` or `sunvalley.html` in any browser. Each page
 `.github/workflows/update.yml` runs `update.py` three times a day on GitHub. It fetches the data, rebuilds and publishes a page per hill, and adds that day's forecast to `log/<hill>-24h.json` for the scorecard. To run it by hand: `python3 update.py` (Python 3.9+, nothing to install).
 
 ## How the odds are made
-Four weather models (GFS, ECMWF, ECMWF's AI model AIFS, GEM), each run many times. Their average water is scaled to the snow station using past winters, then a rule turns it into the chance of 3, 6 or 12 inches in 24 hours. The rule comes from NOAA's GEFS forecasts over six winters (2020-21 to 2025-26) and was graded on winters it hadn't seen (`backtest/odds.py`).
+Five weather models (GFS, NOAA's AI model AIGEFS, ECMWF, ECMWF's AI model AIFS, GEM), each run many times. Their average water is scaled to the snow station using past winters, then a rule turns it into the chance of 3, 6 or 12 inches in 24 hours. The rule comes from NOAA's GEFS forecasts over six winters (2020-21 to 2025-26) and was graded on winters it hadn't seen (`backtest/odds.py`).
 
 **Temperature (added December 22, 2026).** For 3 and 6 inches on days 0 to 9, and the first two summary boxes, the rule also uses the temperature near 10,000 feet (700 mb) while the snow falls (`backtest/temp_rule.py`). Four ideas were tested on every day of the six winters, with the pass mark set beforehand (`backtest/better.py`, `results-better.txt`). Extra error cut for 6 inches, days 0 to 9:
 
@@ -36,11 +36,16 @@ How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfec
 | 13-14 | none | none | none (within noise) |
 
 - Odds for days 0 to 9 stop at what the 150 boldest test calls at that range delivered (74 to 76% through day 3, 64% days 4 to 6, 46% days 7 to 9 for 6 inches), and days 10 to 15 at 40%, from the 50 boldest. The three hills are pooled, so changing a station moves these limits for all of them. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
-- The rule was tested on GEFS alone. Feeding it all four models should help, because the blend matched the station better this fall, but that combination has no winter-long test yet. `log/` keeps both the tested odds and the plain share of model runs so they can be compared.
+- The rule was tested on GEFS alone. Feeding it all the models should help, because the blend matched the station better this fall, but that combination has no winter-long test yet. `log/` keeps both the tested odds and the plain share of model runs so they can be compared.
 - 12-inch odds rest on very few storms. Treat them as rough.
 - AIFS was added because it improved the blend at every range tested out to 8 days, October 1 to December 20, 2026 (`backtest/results-models.txt`). Its own record is short: one fall, plus one full winter for scaling.
+- NOAA's AI model (AIGEFS) was added December 22, 2026. The pass mark, set beforehand, was a clear gain over days 1 to 8. It cut the error in daily water by 2.8 points (95% range 0.4 to 5.0), October 2 to December 20 (`backtest/newmodels.py`, `results-newmodels.txt`). Limits: one fall, and the test used its single run (AIGFS) because the 31-run version has no archive as issued. Its scaling matches it to the other models over 89 days (`backtest/ai_scale.py`), so it is rougher than theirs.
+- Germany's ICON failed the same test (+0.8 points, -1.4 to 2.5, October 2 to December 6). It helped on days 0 to 2 and not after, and it stops at 7.5 days. A short-range-only version was not tested as its own idea, so it stays out for now.
 - Scaling by past winters beat the old 90-day method for GFS, ECMWF and GEM.
 - NOAA's National Blend scored badly in the same check, but its archived files may not have been read correctly, so it was left out and not judged.
+
+## Change since yesterday
+Arrows compare the odds now with the first forecast saved the day before, and skip changes under 3 points. They only show when both were made the same way (same rule, station, scaling and models answering), so a change in method never looks like a change in the weather.
 
 ## Model check panel
 Compares our model runs with the Weather Service (tomorrow through three days out) and HRRR (tomorrow only), and says how closely the models agree for days 4 to 10: "Little or no snow" when all are under 1 inch, "Pretty sure" when they are within 1 inch (or 40% of the highest), "Snow likely, amount unclear" when all say 1 inch or more, otherwise "Toss-up". Those cutoffs are judgment calls, not tested. These don't change the odds. Missing sources drop out of the table.
