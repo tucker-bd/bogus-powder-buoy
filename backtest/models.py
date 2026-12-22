@@ -1,7 +1,7 @@
 """Which weather models get the water right, and what is the best way to correct them? Data: fetch_runs.py, graded on the USDA gauges."""
 import json, numpy as np, pandas as pd
 from backtest import D
-H = {"978": "Bogus", "370": "Brundage", "537": "Sun Valley"}; rng = np.random.default_rng(3)
+H = {"978": "Bogus", "370": "Brundage", "450": "Sun Valley"}; rng = np.random.default_rng(3)
 def gauge(h):
     d = json.loads((D / f"snotel_{h}.json").read_text())[0]["data"]
     p = next(pd.Series({v["date"]: v.get("value") for v in e["values"]}, dtype=float) for e in d if e["stationElement"]["elementCode"] == "PREC")

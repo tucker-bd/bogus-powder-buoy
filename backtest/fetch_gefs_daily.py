@@ -3,7 +3,7 @@ python3 fetch_gefs.py <winter start year>   every midnight-UTC run, Nov 1 - Apr 
 import concurrent.futures as cf, datetime as dt, json, pathlib, re, sys, threading, urllib3, os, certifi
 import eccodes as ec
 D = pathlib.Path(__file__).parent / "data"; B = "https://noaa-gefs-pds.s3.amazonaws.com/"
-PTS = {"978": (43.764, -116.098), "370": (45.005, -116.155), "537": (43.66, -114.40)}
+PTS = {"978": (43.764, -116.098), "370": (45.005, -116.155), "450": (43.66, -114.40)}
 ca = os.environ.get("REQUESTS_CA_BUNDLE") or os.environ.get("SSL_CERT_FILE") or certifi.where(); px = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy")
 kw = dict(maxsize=40, ca_certs=ca, timeout=30, retries=urllib3.Retry(4, backoff_factor=.3, status_forcelist=[500, 502, 503]))
 http = urllib3.ProxyManager(px, **kw) if px else urllib3.PoolManager(**kw); lock = threading.Lock(); FAR = 264      # upper-air fields and spread out to day 10

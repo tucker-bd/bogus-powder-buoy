@@ -1,0 +1,6 @@
+3 days: 3539 stretches 0.192
+7 days: 3492 stretches 0.404
+6 days: 3511 stretches 0.358
+days a 24-hour spell of 6 in ended, per winter 19.6 missing days 69
+separate powder days per winter [8, 18, 11, 15, 13, 7, 14, 12, 11, 9, 9, 16, 18, 12, 15, 8, 11, 9, 14, 10, 14, 14] mean 12.2
+spells of 6 in where USDA's checked daily depth also rose at least half as much: 271 of 276

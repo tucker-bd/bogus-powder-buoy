@@ -8,7 +8,7 @@ import omfiles
 from fsspec.implementations.http import HTTPFileSystem
 from pyproj import CRS, Transformer
 D = pathlib.Path(__file__).parent / "data"; B = "https://openmeteo.s3.amazonaws.com/"
-HILLS = {"978": (43.764, -116.098), "370": (45.005, -116.155), "537": (43.66, -114.40)}
+HILLS = {"978": (43.764, -116.098), "370": (45.005, -116.155), "450": (43.66, -114.40)}
 GRID = {"ncep_nbm_conus": 2539.703, "ncep_hrrr_conus": 3000.0}; UTC = dt.timezone.utc
 
 class Http(HTTPFileSystem):          # omfiles names the argument "path"

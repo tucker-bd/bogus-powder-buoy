@@ -1,0 +1,17 @@
+Sun Valley temperatures seen [-15.9, -0.3] C
+  box days 0-2: extra error cut from temperature -0.3% (95% -2.1% to +1.1%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  699  0.04      0.03
+    (0.2, 0.4]   95  0.29      0.31
+    (0.4, 0.6]   56  0.51      0.62
+    (0.6, 0.8]   44  0.71      0.68
+    (0.8, 1.0]   75  0.91      0.83
+  box days 3-9: extra error cut from temperature +0.9% (95% -2.4% to +3.5%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  310  0.12      0.12
+    (0.2, 0.4]  259  0.29      0.34
+    (0.4, 0.6]  153  0.49      0.49
+    (0.6, 0.8]  156  0.70      0.62
+    (0.8, 1.0]  100  0.88      0.89

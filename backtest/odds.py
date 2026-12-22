@@ -9,7 +9,7 @@ import numpy as np, pandas as pd
 import backtest as B
 
 ROOT = pathlib.Path(__file__).parent.parent
-HILL = {"978": "Bogus", "370": "Brundage", "537": "Sun Valley"}
+HILL = {"978": "Bogus", "370": "Brundage", "450": "Sun Valley"}
 YR = list(range(2020, 2026)); LEV = (3, 6, 12); SPANS = ((0, 3), (3, 10), (10, 16))
 rng = np.random.default_rng(13)
 

@@ -1,0 +1,82 @@
+
+15 ft, half, 10-16 days: 22 buoys, 0 under p=.05
+  buoy              where   ft  pops  hits  rate  luck     p  older  newer
+46029 Columbia River Bar 15.0    70    38 0.543 0.446 0.069  0.102  0.052
+51101        NW Hawaii 2 15.0    40    21 0.525 0.414 0.081  0.170  0.057
+46072  Central Aleutians 15.0    39    19 0.487 0.385 0.102  0.047  0.165
+46059       W California 15.0    58    31 0.534 0.453 0.116  0.105  0.029
+46002           W Oregon 15.0    51    27 0.529 0.457 0.179 -0.025  0.107
+46078     Albatross Bank 15.0    75    37 0.493 0.437 0.180  0.181 -0.014
+46001     Gulf of Alaska 15.0    85    39 0.459 0.413 0.186  0.026  0.057
+
+15 ft, half, 12-14 days: 22 buoys, 2 under p=.05
+  buoy              where   ft  pops  hits  rate  luck     p  older  newer
+46029 Columbia River Bar 15.0    70    27 0.386 0.263 0.015  0.127  0.131
+46002           W Oregon 15.0    52    20 0.385 0.246 0.020  0.067  0.175
+46042        Monterey CA 15.0    61    22 0.361 0.264 0.063  0.042  0.164
+46005       W Washington 15.0    26    10 0.385 0.253 0.104 -0.071  0.195
+46035         Bering Sea 15.0   101    29 0.287 0.229 0.109  0.054  0.055
+46072  Central Aleutians 15.0    40    12 0.300 0.215 0.128  0.053  0.152
+46050  Stonewall Bank OR 15.0    82    26 0.317 0.260 0.143  0.100  0.005
+
+15 ft, half, 7-20 days: 22 buoys, 1 under p=.05
+  buoy                  where   ft  pops  hits  rate  luck     p  older  newer
+46078         Albatross Bank 15.0    72    53 0.736 0.643 0.041  0.177  0.076
+46029     Columbia River Bar 15.0    67    51 0.761 0.672 0.068  0.100  0.059
+46085 Central Gulf of Alaska 15.0    42    31 0.738 0.638 0.106  0.056  0.119
+46001         Gulf of Alaska 15.0    78    54 0.692 0.625 0.120  0.044  0.105
+46059           W California 15.0    56    41 0.732 0.667 0.173 -0.063  0.114
+46002               W Oregon 15.0    51    38 0.745 0.675 0.180  0.100  0.004
+46050      Stonewall Bank OR 15.0    76    54 0.711 0.665 0.219  0.095 -0.008
+
+own size, 10-16 days: 25 buoys, 1 under p=.05
+  buoy              where   ft  pops  hits  rate  luck     p  older  newer
+51004          SE Hawaii 12.2    89    48 0.539 0.432 0.021  0.160  0.071
+46059       W California 19.1    84    45 0.536 0.455 0.079  0.014  0.108
+46073      SE Bering Sea 20.1   110    55 0.500 0.435 0.099  0.109  0.044
+46028 Cape San Martin CA 15.3   121    61 0.504 0.457 0.155  0.034  0.075
+51001        NW Hawaii 1 15.2   101    50 0.495 0.447 0.191 -0.043  0.058
+51101        NW Hawaii 2 14.8   105    49 0.467 0.423 0.195  0.011  0.023
+46002           W Oregon 19.5    84    42 0.500 0.450 0.210  0.021  0.050
+
+own size, 12-14 days: 25 buoys, 2 under p=.05
+  buoy         where   ft  pops  hits  rate  luck     p  older  newer
+51004     SE Hawaii 12.2    89    32 0.360 0.240 0.009  0.190  0.069
+46073 SE Bering Sea 20.1   110    37 0.336 0.257 0.038  0.109  0.050
+46089  Tillamook OR 19.1    95    30 0.316 0.256 0.097  0.041  0.067
+46042   Monterey CA 14.9   113    34 0.301 0.253 0.131  0.031  0.058
+46005  W Washington 22.3    66    20 0.303 0.253 0.211 -0.040  0.100
+51003      W Hawaii 12.3   108    30 0.278 0.245 0.230  0.009  0.041
+51002     SW Hawaii 12.6    71    21 0.296 0.254 0.241 -0.029  0.083
+
+own size, 7-20 days: 25 buoys, 1 under p=.05
+  buoy             where   ft  pops  hits  rate  luck     p  older  newer
+46002          W Oregon 19.5    82    63 0.768 0.656 0.024  0.108  0.111
+51001       NW Hawaii 1 15.2    98    68 0.694 0.652 0.196 -0.015  0.055
+46073     SE Bering Sea 20.1   105    73 0.695 0.650 0.199  0.020  0.094
+51004         SE Hawaii 12.2    86    59 0.686 0.645 0.220  0.166 -0.025
+46078    Albatross Bank 20.6   121    83 0.686 0.662 0.319  0.029  0.033
+46050 Stonewall Bank OR 19.2   108    76 0.704 0.680 0.333  0.093 -0.051
+46059      W California 19.1    81    54 0.667 0.643 0.368 -0.037  0.065
+
+Hawaii NW pair
+        rule  buoy       where   ft  days  pops  hits  rate  luck     p  older  newer
+15 ft, half 51101 NW Hawaii 2 15.0 12-14    40    11 0.275 0.227 0.296 -0.060  0.063
+15 ft, half 51101 NW Hawaii 2 15.0 10-16    40    21 0.525 0.414 0.081  0.170  0.057
+15 ft, half 51101 NW Hawaii 2 15.0  7-20    39    27 0.692 0.628 0.236  0.110  0.024
+   own size 51101 NW Hawaii 2 14.8 12-14   105    25 0.238 0.234 0.510 -0.031  0.003
+   own size 51101 NW Hawaii 2 14.8 10-16   105    49 0.467 0.423 0.195  0.011  0.023
+   own size 51101 NW Hawaii 2 14.8  7-20   103    64 0.621 0.639 0.703 -0.123  0.003
+15 ft, half 51001 NW Hawaii 1 15.0 12-14    38    11 0.289 0.244 0.318  0.343 -0.039
+15 ft, half 51001 NW Hawaii 1 15.0 10-16    38    17 0.447 0.442 0.545  0.086 -0.052
+15 ft, half 51001 NW Hawaii 1 15.0  7-20    36    23 0.639 0.647 0.627 -0.033 -0.037
+   own size 51001 NW Hawaii 1 15.2 12-14   101    25 0.248 0.251 0.582  0.007 -0.018
+   own size 51001 NW Hawaii 1 15.2 10-16   101    50 0.495 0.447 0.191 -0.043  0.058
+   own size 51001 NW Hawaii 1 15.2  7-20    98    68 0.694 0.652 0.196 -0.015  0.055
+15 ft, half 51000    N Hawaii 15.0 12-14    30     5 0.167 0.225 0.832 -0.117 -0.006
+15 ft, half 51000    N Hawaii 15.0 10-16    29    11 0.379 0.420 0.746 -0.127  0.011
+15 ft, half 51000    N Hawaii 15.0  7-20    29    20 0.690 0.650 0.409 -0.055  0.111
+   own size 51000    N Hawaii 15.0 12-14    80    20 0.250 0.239 0.459 -0.082  0.083
+   own size 51000    N Hawaii 15.0 10-16    79    34 0.430 0.431 0.550 -0.131  0.087
+   own size 51000    N Hawaii 15.0  7-20    79    50 0.633 0.640 0.608 -0.100  0.055
+rules 141 expected under .05 by luck 7.1 got 7 smallest p 0.009

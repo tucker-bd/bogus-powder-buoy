@@ -14,10 +14,12 @@ Four weather models (GFS, ECMWF, ECMWF's AI model AIFS, GEM), each run many time
 
 | Idea | Three hills | Bogus | Brundage | Sun Valley | Used? |
 |---|---|---|---|---|---|
-| Temperature | +4.9% (2.6 to 7.2) | +8.2% | +3.8% | +1.5% | Yes |
-| Wind direction aloft | +0.3% (-1.2 to 1.5) | +2.1% | -1.1% | -0.1% | No |
-| Three times as many storms | +0.1% (0.0 to 0.1) | +0.1% | +0.1% | 0.0% | Not on its own |
-| Agreement between runs | 0.0% (-0.1 to 0.2) | -0.1% | +0.1% | +0.2% | No |
+| Temperature | +4.2% (1.2 to 6.4) | +8.2% | +3.8% | +0.8% (within noise) | Yes |
+| Wind direction aloft | +0.4% (-0.6 to 1.4) | +2.1% | -1.1% | +0.5% | No |
+| Three times as many storms | 0.0% (0.0 to 0.1) | +0.1% | +0.1% | 0.0% | Not on its own |
+| Agreement between runs | 0.0% (-0.2 to 0.1) | -0.1% | +0.1% | -0.1% | No |
+
+Sun Valley's numbers are for Dollarhide Summit, which replaced Hyndman on December 22, 2026. Temperature was first chosen with Hyndman (+4.9% for the three hills) and still passes with Dollarhide.
 
 12-inch odds and days 10 to 15 still use water alone. If the temperature feed is missing, everything falls back to water alone.
 
@@ -27,15 +29,15 @@ How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfec
 
 | Days ahead | Bogus | Brundage | Sun Valley |
 |---|---|---|---|
-| 1-3 | 26% | 31% | 40% |
-| 4-6 | 12% | 21% | 28% |
-| 7-9 | 7% | 6% | 11% |
-| 10-12 | 2% (within noise) | 4% | 5% |
+| 1-3 | 26% | 31% | 44% |
+| 4-6 | 12% | 21% | 25% |
+| 7-9 | 7% | 6% | 13% |
+| 10-12 | 2% (within noise) | 4% | 4% |
 | 13-14 | none | none | none (within noise) |
 
-- Odds for days 0 to 9 stop at what the 150 boldest test calls at that range delivered (72 to 75% through day 3, 61% days 4 to 6, 39% days 7 to 9 for 6 inches), and days 10 to 15 at 30%. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
+- Odds for days 0 to 9 stop at what the 150 boldest test calls at that range delivered (74 to 76% through day 3, 64% days 4 to 6, 46% days 7 to 9 for 6 inches), and days 10 to 15 at 40%, from the 50 boldest. The three hills are pooled, so changing a station moves these limits for all of them. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
 - The rule was tested on GEFS alone. Feeding it all four models should help, because the blend matched the station better this fall, but that combination has no winter-long test yet. `log/` keeps both the tested odds and the plain share of model runs so they can be compared.
-- 12-inch odds rest on very few storms, above all at Sun Valley. Treat them as rough.
+- 12-inch odds rest on very few storms. Treat them as rough.
 - AIFS was added because it improved the blend at every range tested out to 8 days, October 1 to December 20, 2026 (`backtest/results-models.txt`). Its own record is short: one fall, plus one full winter for scaling.
 - Scaling by past winters beat the old 90-day method for GFS, ECMWF and GEM.
 - NOAA's National Blend scored badly in the same check, but its archived files may not have been read correctly, so it was left out and not judged.
@@ -44,7 +46,7 @@ How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfec
 Compares our model runs with the Weather Service (tomorrow through three days out) and HRRR (tomorrow only), and says how closely the models agree for days 4 to 10: "Little or no snow" when all are under 1 inch, "Pretty sure" when they are within 1 inch (or 40% of the highest), "Snow likely, amount unclear" when all say 1 inch or more, otherwise "Toss-up". Those cutoffs are judgment calls, not tested. These don't change the odds. Missing sources drop out of the table.
 
 ## Coast rule trial
-Adding wind, pressure trend and station temperature to the Oregon/Washington rule cut its error by a further 1 to 2 points at all three hills (`backtest/gated.py`). Used as an on/off gate it was right slightly more often but threw away 7 to 21 real powder windows per hill, so it's a blend, shown as a trial beside the old rule. No archive of past snow levels was available, so station temperature stands in.
+Adding wind, pressure trend and station temperature to the Oregon/Washington rule cut its error by a further 1 to 2 points at all three hills, though at Sun Valley that is within noise (`backtest/gated.py`). Used as an on/off gate it was right slightly more often but threw away 7 to 21 real powder windows per hill, so it's a blend, shown as a trial beside the old rule. No archive of past snow levels was available, so station temperature stands in.
 
 ## Grading
 `verify.py` grades the frozen forecasts in `log/` against the station and writes `log/scores.md`. Full records start December 21, 2026; earlier forecasts can't be recovered. To measure how much lower the settling station reads than the resort, add `stakes/<hill>.csv` with lines like `2026-12-26,7`.
@@ -56,9 +58,9 @@ Adding wind, pressure trend and station temperature to the Oregon/Washington rul
 |---|---|---|---|
 | Bogus Basin | 978, 6,370 ft | 27 (from 1999) | 10.7 |
 | Brundage Mountain | 370 Brundage Reservoir, 6,280 ft, about 3 miles from the resort | 22 (from 2004) | 13.4 |
-| Sun Valley | 537 Hyndman, 7,590 ft, about 12 miles east of Baldy | 22 (from 2004) | 6.9 |
+| Sun Valley | 450 Dollarhide Summit, 8,390 ft, about 14 miles west of Baldy | 22 (from 2004) | 12.2 |
 
-No USDA station sits on Baldy. Hyndman was picked over Chocolate Gulch (closer, but at 6,310 ft) and Dollarhide Summit (8,390 ft, about 60% more new snow than Hyndman) because it is closest to mid-mountain height. That is a judgment call and it matters: Dollarhide gets 12.2 powder days a winter, so if Baldy's snow is more like Dollarhide's, this page's odds run low.
+No USDA station sits on Baldy. Dollarhide Summit replaced Hyndman (7,590 ft, 6.9 powder days a winter) on December 22, 2026, at the owner's request. The weather models are still read at Baldy, with temperature set for Dollarhide's height and water scaled to Dollarhide's gauge. Forecasts saved for Hyndman are in `log/old/` and aren't graded.
 
 ## Hawaii buoy, 10 to 16 days out
 Share of 40 pops (buoy 51101 jumping to 15 ft) followed by 6 inches in 24 hours, against luck. 25 NOAA buoys were tested.
@@ -67,9 +69,9 @@ Share of 40 pops (buoy 51101 jumping to 15 ft) followed by 6 inches in 24 hours,
 |---|---|---|
 | Bogus Basin | 20% (luck 21%) | 43% (luck 37%) |
 | Brundage Mountain | 43% (luck 26%, p = 0.014) | 57% (luck 46%, p = 0.09) |
-| Sun Valley | 13% (luck 12%) | 33% (luck 26%, p = 0.22) |
+| Sun Valley | 28% (luck 23%, p = 0.30) | 53% (luck 41%, p = 0.09) |
 
-- Bogus and Sun Valley: no better than luck.
+- Bogus and Sun Valley: no clear edge over luck.
 - Brundage: promising. The published timing beat luck and nearby buoys 51001 and 51000 lean the same way, but the edge was smaller in the newer winters and 40 pops is a small sample.
 - In the wide search (over 3,000 buoy, height and timing rules per hill), nothing a week or more out beat luck once the number of tries is counted.
 
@@ -80,13 +82,13 @@ Five buoys (46005, 46002, 46089, 46050, 46029), using each day's peak waves and 
 |---|---|---|---|---|
 | Bogus Basin | 0.64 (0.59 to 0.68) | 26% | 8% | 17% |
 | Brundage Mountain | 0.64 (0.57 to 0.70) | 34% | 10% | 23% |
-| Sun Valley | 0.70 (0.66 to 0.74) | 26% | 3% | 11% |
+| Sun Valley | 0.67 (0.62 to 0.71) | 37% | 10% | 20% |
 
 - Pressure does nearly all the work.
 - It hasn't been compared with the forecast models, so it's shown beside them and not mixed in.
 - It only shows from November 1 to April 12, the dates it was tested on.
 
-Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun Valley in `-537`.
+Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun Valley in `-450`.
 
 ## Known limits
 - The live page has no track record yet. The scorecard starts December 21, 2026, and the odds changed method on December 22.
@@ -96,6 +98,6 @@ Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun 
 
 ## Adding another hill
 1. Find the nearest SNOTEL station at a similar elevation, and check how far back its hourly depth goes.
-2. Add the station number where `backtest.py`, `calibrate.py` and `nearterm.py` list 978, 370 and 537.
+2. Add the station number where `backtest.py`, `calibrate.py` and `nearterm.py` list 978, 370 and 450.
 3. Run the tests: `cd backtest && pip install numpy pandas && export STATION=<number> && python3 fetch.py && ./get.sh`, then `normals.py`, `calibrate.py`, `backtest.py`, `nearterm.py`, `gated.py` (after `nearterm.py`) and `longrange.py`. For the odds, add the hill's coordinates to `fetch_gefs.py`, `fetch_gefs_daily.py` and `fetch_runs.py`, refetch, then run `odds.py` and `temp_rule.py` for each station, each followed by its `join`.
 4. Add an entry to `hills.json` with that hill's own results. It builds to `<slug>.html` and joins the buttons at the top.

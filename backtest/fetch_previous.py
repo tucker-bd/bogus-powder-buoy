@@ -4,7 +4,7 @@ Records start: GEM and GFS January 2024, ECMWF about March 2024, AIFS some time 
 The free service has a daily limit. This paces itself, keeps what it has, and stops at the first "limit" answer: run it again after midnight UTC."""
 import json, pathlib, sys, time, urllib.error, urllib.request
 D = pathlib.Path(__file__).parent / "data"
-HILLS = {"978": (43.764, -116.098, 1942), "370": (45.005, -116.155, 1914), "537": (43.66, -114.40, 2313)}
+HILLS = {"978": (43.764, -116.098, 1942), "370": (45.005, -116.155, 1914), "450": (43.66, -114.40, 2557)}
 MODELS = ("gfs_seamless", "ecmwf_ifs025", "gem_seamless", "ecmwf_aifs025_single")
 SPANS = (("2024-01-20", "2024-04-15"), ("2024-11-01", "2025-04-15"), ("2025-11-01", "2026-04-15"), ("2026-11-01", "2026-12-21"))
 COLS = [f"precipitation_previous_day{n}" for n in range(1, 8)]

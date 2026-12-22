@@ -1,0 +1,18 @@
+station 450
+  days 0-2    n 328 normal 18%  ranking score 0.91  error cut +45.7% (95% +28.4% to +58.7%)  driest/middle/wettest third 1% 6% 48%  said by the wettest third 48%, range of odds 0%-99%  rule [-5.09, 6.63] sd 0.23
+  day 1       n 327 normal 12%  ranking score 0.88  error cut +32.9% (95% +20.1% to +43.3%)  driest/middle/wettest third 0% 6% 31%  said by the wettest third 31%, range of odds 1%-97%  rule [-4.04, 6.73] sd 0.18
+  day 2       n 325 normal 12%  ranking score 0.91  error cut +32.4% (95% +20.9% to +42.1%)  driest/middle/wettest third 0% 5% 32%  said by the wettest third 32%, range of odds 1%-99%  rule [-4.15, 7.48] sd 0.19
+  day 3       n 326 normal 12%  ranking score 0.88  error cut +26.0% (95% +16.1% to +35.7%)  driest/middle/wettest third 0% 7% 30%  said by the wettest third 30%, range of odds 2%-95%  rule [-4.01, 6.55] sd 0.16
+  days 3-9    n 330 normal 39%  ranking score 0.80  error cut +24.0% (95% +19.5% to +30.1%)  driest/middle/wettest third 10% 41% 65%  said by the wettest third 70%, range of odds 3%-97%  rule [-3.27, 3.96] sd 0.20
+  day 4       n 327 normal 13%  ranking score 0.85  error cut +22.8% (95% +10.0% to +37.3%)  driest/middle/wettest third 3% 5% 31%  said by the wettest third 30%, range of odds 1%-92%  rule [-3.83, 6.46] sd 0.17
+  day 5       n 325 normal 13%  ranking score 0.84  error cut +16.1% (95% +6.5% to +23.4%)  driest/middle/wettest third 0% 8% 30%  said by the wettest third 29%, range of odds 2%-91%  rule [-3.81, 6.6] sd 0.13
+  day 6       n 326 normal 12%  ranking score 0.83  error cut +16.3% (95% +1.9% to +25.3%)  driest/middle/wettest third 0% 8% 28%  said by the wettest third 28%, range of odds 1%-84%  rule [-4.1, 6.97] sd 0.13
+  day 7       n 327 normal 12%  ranking score 0.82  error cut +16.4% (95% +12.1% to +21.5%)  driest/middle/wettest third 1% 7% 28%  said by the wettest third 27%, range of odds 1%-88%  rule [-4.19, 7.6] sd 0.13
+  day 8       n 325 normal 12%  ranking score 0.79  error cut +8.8% (95% -3.0% to +17.4%)  driest/middle/wettest third 2% 10% 25%  said by the wettest third 25%, range of odds 2%-88%  rule [-3.86, 6.52] sd 0.11
+  day 9       n 321 normal 12%  ranking score 0.75  error cut +7.0% (95% -2.0% to +14.5%)  driest/middle/wettest third 3% 9% 24%  said by the wettest third 24%, range of odds 1%-79%  rule [-3.94, 6.53] sd 0.09
+  day 10      n 321 normal 12%  ranking score 0.64  error cut +3.6% (95% -1.1% to +8.9%)  driest/middle/wettest third 8% 10% 19%  said by the wettest third 21%, range of odds 2%-48%  rule [-3.54, 5.46] sd 0.06
+  days 10-15  n 319 normal 34%  ranking score 0.67  error cut +8.8% (95% +4.2% to +13.8%)  driest/middle/wettest third 20% 34% 49%  said by the wettest third 51%, range of odds 6%-79%  rule [-3.16, 3.54] sd 0.13
+  day 11      n 319 normal 12%  ranking score 0.70  error cut +5.5% (95% +0.1% to +11.3%)  driest/middle/wettest third 3% 15% 18%  said by the wettest third 21%, range of odds 1%-51%  rule [-4.18, 7.2] sd 0.07
+  day 12      n 315 normal 12%  ranking score 0.65  error cut +3.2% (95% -1.0% to +6.9%)  driest/middle/wettest third 7% 10% 18%  said by the wettest third 19%, range of odds 3%-38%  rule [-3.83, 5.99] sd 0.05
+  day 13      n 315 normal 12%  ranking score 0.52  error cut -0.0% (95% -1.7% to +1.4%)  driest/middle/wettest third 12% 11% 13%  said by the wettest third 15%, range of odds 7%-23%  rule [-2.65, 2.35] sd 0.02
+  day 14      n 313 normal 12%  ranking score 0.55  error cut +1.1% (95% -1.0% to +2.9%)  driest/middle/wettest third 11% 9% 16%  said by the wettest third 16%, range of odds 4%-29%  rule [-3.1, 3.74] sd 0.03

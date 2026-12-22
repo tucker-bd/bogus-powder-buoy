@@ -1,0 +1,12 @@
+station 450: 1731 older days, 1679 newer days; 6 in within 3 days 19.8% of newer days
+  old rule    ranking score 0.655  error cut vs normal +3.2%
+  + tendency  ranking score 0.657  error cut vs normal +3.4%  gain over old rule +0.2% (95% +0.1% to +0.4%)
+  + wind      ranking score 0.657  error cut vs normal +3.8%  gain over old rule +0.6% (95% -0.2% to +1.4%)
+  + cold      ranking score 0.667  error cut vs normal +3.4%  gain over old rule +0.2% (95% -0.7% to +1.1%)
+  + all       ranking score 0.672  error cut vs normal +4.2%  gain over old rule +1.1% (95% -0.3% to +2.3%)
+  watch days          days  right  caught of all powder windows
+  old rule             171    35%    18%
+  + falling            126    40%    15%
+  + cold               159    34%    16%
+  + both (hard gate)   116    40%    14%
+  dropped by the gate: 55 days, of which 14 did get powder
