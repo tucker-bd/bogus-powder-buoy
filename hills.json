@@ -48,7 +48,7 @@
     "short": "Bogus",
     "winters": 27,
     "verdict": "That’s about what a dartboard would get you, hence the name.",
-    "station": "Bogus Basin station, right at the ski area",
+    "station": "Bogus Basin station, right at the ski area. It’s a good match for the base, but it can be different up top",
     "wet": {
       "gfs05": 1.14,
       "ncep_aigefs025": 1.55,
@@ -145,7 +145,7 @@
     "short": "Brundage",
     "winters": 22,
     "verdict": "Better than luck on paper, and better than at Bogus. But 40 pops is a small sample, so it’s still a hunch.",
-    "station": "Brundage Reservoir station, about 3 miles from the resort",
+    "station": "Brundage Reservoir station, about 3 miles from the resort. It’s a good match for the base, but it can be different up top",
     "wet": {
       "gfs05": 1.23,
       "ncep_aigefs025": 1.48,
@@ -242,7 +242,7 @@
     "short": "Sun Valley",
     "winters": 22,
     "verdict": "The Powder Buoy’s timing only edged out luck here, by no more than chance could explain, and the wider window isn’t convincing either. Hence the name.",
-    "station": "Dollarhide Summit station, about 14 miles west of Baldy. No USDA station sits on Baldy, so expect some differences",
+    "station": "Dollarhide Summit station, about 14 miles west of Baldy. No USDA station sits on Baldy, so expect some differences. Dollarhide may get more snow than Baldy",
     "wet": {
       "gfs05": 1.29,
       "ncep_aigefs025": 1.27,

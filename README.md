@@ -59,6 +59,13 @@ Adding wind, pressure trend and station temperature to the Oregon/Washington rul
 ## Can you trust the odds?
 The scorecard's table and reliability chart compare what the 6-inch odds said with how often it happened, 1 to 7 days ahead (`backtest/trust.py`). Past winters are graded with a rule fit on the other five. They used NOAA's model alone, and the limits on the boldest odds came from the same winters, so the top row is a little flattering. This winter's results join automatically after 30 graded days and 5 powder days (`trust` in `verify.py`).
 
+## Older winters and storm direction
+`backtest/fetch_reforecast.py` pulls NOAA's older forecasts (5 runs a day) for winters 2004-05 to 2019-20, and `older.py` grades them (`results-older.txt`), 6 inches, days 0 to 8:
+- Today's rule, which never saw those winters, beat guessing the average in all 16 (21% less error). Its average odds were close in the strong El Nino winters of 2009-10, 2015-16 and 2023-24. Bold calls ran high in the older winters (said 46%, happened 34%), possibly because of the fewer runs.
+- Fitting on the older winters too gained 0.3%, within noise, so it wasn't adopted.
+- Wind direction (southwest from northern California, west from Oregon and Washington) helped in 19 of 22 winters but by only 0.5%, and a rule using it plus all the winters wasn't clearly better than the live one (+0.4%, 95% -0.5 to +1.4). Not used.
+- South wind up the Big Wood River didn't improve Sun Valley's odds, on six winters (`southwind.py`) or on 22.
+
 ## How snow is counted
 `snow24.py` takes the most new snow in any 24 hours from hourly USDA station readings, credited to the day the 24 hours end. One-hour spikes and readings too fluffy to be snow (over 20 inches per inch of water) are thrown out. Depth sensors drop out most in heavy snow, so gaps up to 24 hours are bridged using USDA's checked daily depths. At Brundage, skipping them hid the snowiest days.
 

@@ -1,0 +1,54 @@
+A  today's rule on winters it never saw, error cut against guessing the average
+   old winters +20.9% (95% +16.6% to +24.9%), better in 16 of 16 winters
+     Bogus      +19.5% (95% +15.4% to +23.7%), better in 16 of 16 winters
+     Brundage   +13.8% (95% +6.5% to +19.7%), better in 13 of 16 winters
+     Sun Valley +29.1% (95% +21.1% to +35.8%), better in 15 of 16 winters 
+   recent winters +27.9% (95% +23.1% to +31.8%), better in 6 of 6 winters
+   strong El Nino 2009-10: +13.9%, better in 1 of 1 winters; said 11.6%, happened 10.0%; Bogus 10%/11%; Brundage 12%/11%; Sun Valley 13%/8%
+   strong El Nino 2015-16: +26.2%, better in 1 of 1 winters; said 14.4%, happened 15.3%; Bogus 11%/11%; Brundage 17%/19%; Sun Valley 16%/16%
+   strong El Nino 2023-24: +34.8%, better in 1 of 1 winters; said 12.4%, happened 13.0%; Bogus 12%/15%; Brundage 13%/12%; Sun Valley 13%/11%
+   said vs happened, old winters
+                      n   said  happened
+     six                                
+     (0.0, 0.1]   10365  0.027     0.028
+     (0.1, 0.25]   2871  0.162     0.138
+     (0.25, 0.4]   1365  0.316     0.240
+     (0.4, 0.55]    845  0.469     0.346
+     (0.55, 1.0]   1222  0.739     0.570
+B  more winters +0.3% (95% -0.9% to +2.3%), better in 3 of 6 winters
+     Bogus      +0.5% (95% -0.2% to +1.7%), better in 4 of 6 winters
+     Brundage   +0.1% (95% -2.2% to +3.0%), better in 3 of 6 winters
+     Sun Valley +0.4% (95% -0.9% to +2.6%), better in 4 of 6 winters
+C  storm track, all winters +0.5% (95% +0.3% to +0.8%), better in 19 of 22 winters
+     Bogus      +0.7% (95% -0.3% to +1.8%), better in 14 of 22 winters
+     Brundage   +0.2% (95% -0.4% to +0.9%), better in 12 of 22 winters
+     Sun Valley +0.8% (95% +0.3% to +1.2%), better in 17 of 22 winters 
+   recent winters only +0.5% (95% +0.3% to +0.8%), better in 6 of 6 winters
+D  Big Wood, Sun Valley -0.1% (95% -0.2% to +0.0%), better in 13 of 22 winters
+   days 0-3, storm forecast, by wind:
+                          n  winters  said  happened
+     hill       way                                 
+     Bogus      N-E       6        3  0.30      0.50
+                E-SSE     6        3  0.27      0.67
+                S        30        8  0.18      0.50
+                SSW-SW  157       20  0.19      0.21
+                SW-WSW  448       22  0.32      0.25
+                WSW-W   612       22  0.35      0.33
+                W-WNW   421       22  0.35      0.35
+                NW-N    159       22  0.27      0.45
+     Brundage   N-E      38       10  0.18      0.05
+                E-SSE     8        4  0.32      0.50
+                S        44       12  0.23      0.27
+                SSW-SW  379       22  0.31      0.32
+                SW-WSW  785       22  0.37      0.41
+                WSW-W   545       22  0.32      0.30
+                W-WNW   399       22  0.29      0.25
+                NW-N    207       22  0.25      0.19
+     Sun Valley N-E      17        9  0.34      0.24
+                E-SSE    26       10  0.45      0.77
+                S        77       14  0.49      0.61
+                SSW-SW  117       20  0.48      0.43
+                SW-WSW  356       22  0.55      0.54
+                WSW-W   455       22  0.48      0.45
+                W-WNW   305       22  0.42      0.50
+                NW-N     60       20  0.34      0.33

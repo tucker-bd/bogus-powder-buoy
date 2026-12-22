@@ -11,7 +11,7 @@ h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:
 h1{font-size:clamp(34px,6vw,52px);max-width:19ch}h2{font-size:32px;margin-bottom:10px}p{margin:0 0 12px;max-width:68ch}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 .hero{background:var(--sky);color:var(--on);padding-bottom:0;position:relative;overflow:hidden}
-.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-weight:600}#when{font-weight:400}
+.top{display:flex;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;margin:20px 0 0;font-weight:600}#when{font-weight:400}
 .top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #fff;text-decoration:none}.top nav a[aria-current]{background:#fff;color:#0b4c5b}#when{align-self:center}
 .lead{margin-top:12px;font-size:18px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
@@ -38,9 +38,10 @@ a{color:inherit}
 @media(max-width:760px){.three,.two{grid-template-columns:minmax(0,1fr);gap:24px}.days .in span,.pct{display:none}.c b{font-size:13px}.days .in{font-size:13px}.days em{font-size:11px}.days b{font-size:14px}table{font-size:14px}}
 </style></head><body>
 <header class="band hero"><svg class="ridge" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C90 190 140 120 230 130 S360 60 450 50 S600 120 690 95 S860 170 1000 120 V300 H0Z"/></svg>
-<div class="in" style="position:relative;z-index:1"><div class="top"><nav id="nav" aria-label="Ski hill"></nav><span id="when"></span></div>
+<div class="in" style="position:relative;z-index:1">
 <h1>The Bogus Buoy</h1>
 <p class="lead">The science is a little bogus. We ask a buoy near Hawaii, a few thousand miles from the nearest lift line, whether you should call in sick in two weeks. The idea was inspired by Utah’s Powder Buoy, and the weather models do the real homework. Call it an educated guess.</p>
+<div class="top"><nav id="nav" aria-label="Ski hill"></nav><span id="when"></span></div>
 <h2 id="head" style="font-size:clamp(28px,4.5vw,40px);margin:26px 0 0"></h2><p class="lead" id="lead" style="margin-top:8px"></p>
 <div class="seg" role="group" aria-label="Snow in a day"><span>Chance of at least</span><button data-l="3">3 in</button><button data-l="6">6 in</button><button data-l="12">12 in</button><span>in 24 hours</span></div>
 <div id="chart"></div></div>
@@ -60,7 +61,7 @@ a{color:inherit}
 <p>The buoy watch borrows from <a href="https://www.skimag.com/culture/the-powder-buoy-storm-predictions-explained/">The Powder Buoy</a>, which ties wave spikes near Hawaii to Utah storms about two weeks later. This page isn't connected with it. The buoys don't change the forecast above.</p>
 <p>The coast watch uses five buoys off Oregon and Washington. High waves and low pressure there mean a storm is coming ashore, and __SHORT__ is often next. Its rule was set on winters through 2014-15 and then checked on the 11 winters after that.</p>
 <p>Snow counts as powder when any 24 hours adds 6 inches, credited to the day it finishes. It's measured by how much deeper the station's snow gets, and snow settles, so it usually reads lower than the resort's report. This page isn't run by or connected with __HILL__. For fun and trip planning only. Check the resort before you go.</p>
-<p class="mut" id="src"></p></div></section>
+<p class="mut" id="src"></p><p class="mut" style="margin:0">Built by a skier, not a meteorologist.</p></div></section>
 <script>{
 const D=/*DATA*/null,$=i=>document.getElementById(i),H=D.hill,F=D.fc,B=D.buoy;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
