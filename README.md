@@ -16,7 +16,7 @@ Open `index.html`, `brundage.html` or `sunvalley.html` in any browser. Each page
 | Brundage Mountain | 370 Brundage Reservoir, 6,280 ft, about 3 miles from the resort | 22 (from 2004) | 13.4 |
 | Sun Valley | 537 Hyndman, 7,590 ft, about 12 miles east of Baldy | 22 (from 2004) | 6.9 |
 
-No USDA station sits on Baldy. Hyndman was picked over Chocolate Gulch (closer, but at 6,310 ft) and Dollarhide Summit (8,390 ft, about 60% more new snow than Hyndman) because it is near mid-mountain height and its snowfall fits the resort's published average best. That is a judgment call.
+No USDA station sits on Baldy. Hyndman was picked over Chocolate Gulch (closer, but at 6,310 ft) and Dollarhide Summit (8,390 ft, about 60% more new snow than Hyndman) because it is closest to mid-mountain height. That is a judgment call and it matters: Dollarhide gets 12.2 powder days a winter, so if Baldy's snow is more like Dollarhide's, this page's odds run low.
 
 ## Hawaii buoy, 10 to 16 days out
 Share of 40 pops (buoy 51101 jumping to 15 ft) followed by 6 inches in 24 hours, against luck. 25 NOAA buoys were tested.
