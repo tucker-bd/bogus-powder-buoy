@@ -51,7 +51,8 @@
     },
     "short": "Bogus",
     "winters": 27,
-    "verdict": "That’s about what a dartboard would get you, hence the name."
+    "verdict": "That’s about what a dartboard would get you, hence the name.",
+    "station": "Bogus Basin station, right at the ski area"
   },
   {
     "slug": "brundage",
@@ -105,6 +106,62 @@
     },
     "short": "Brundage",
     "winters": 22,
-    "verdict": "Better than luck on paper, and better than at Bogus. But 40 pops is a small sample, so it’s still a hunch."
+    "verdict": "Better than luck on paper, and better than at Bogus. But 40 pops is a small sample, so it’s still a hunch.",
+    "station": "Brundage Reservoir station, about 3 miles from the resort"
+  },
+  {
+    "slug": "sunvalley",
+    "name": "Sun Valley",
+    "place": "Ketchum, Idaho",
+    "lat": 43.66,
+    "lon": -114.4,
+    "elev_m": 2313,
+    "tz": "America/Boise",
+    "snotel": "537:ID:SNTL",
+    "snotel_ft": 7590,
+    "powder_in": 6,
+    "wet_default": {
+      "gfs05": 1.33,
+      "ecmwf_ifs025": 0.8,
+      "gem_global": 1.08
+    },
+    "fluff": [
+      [15, 10.1],
+      [20, 8.6],
+      [25, 7.9],
+      [28, 7.5],
+      [31, 7.3],
+      [99, 5.7]
+    ],
+    "coast": "coast_sunvalley.json",
+    "normal_spans": [0.104, 0.238, 0.208],
+    "buoy": {
+      "id": "51101",
+      "where": "186 nautical miles northwest of Kauai",
+      "pop_ft": 15,
+      "drop": 0.5,
+      "windows": [
+        {
+          "from": 12,
+          "to": 14,
+          "pops": 40,
+          "hits": 5,
+          "luck": 0.12,
+          "note": "the Powder Buoy's own timing"
+        },
+        {
+          "from": 10,
+          "to": 16,
+          "pops": 40,
+          "hits": 13,
+          "luck": 0.26,
+          "note": "a wider window"
+        }
+      ]
+    },
+    "short": "Sun Valley",
+    "winters": 22,
+    "verdict": "The Powder Buoy’s timing did no better than luck here, and the wider window isn’t convincing either. Hence the name.",
+    "station": "Hyndman station, about 12 miles east of Baldy near its mid-mountain height. No USDA station sits on Baldy, so expect some differences"
   }
 ]

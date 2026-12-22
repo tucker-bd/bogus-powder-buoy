@@ -2,7 +2,7 @@
 import concurrent.futures as cf, datetime as dt, json, os, pathlib, urllib.error, urllib.request
 
 D = pathlib.Path(__file__).parent / "data"
-STATION = os.environ.get("STATION", "978")          # Idaho SNOTEL number: 978 Bogus Basin, 370 Brundage Reservoir
+STATION = os.environ.get("STATION", "978")          # Idaho SNOTEL number: 978 Bogus Basin, 370 Brundage Reservoir, 537 Hyndman (Sun Valley)
 BUOYS = ["51101", "51001", "51000", "46006", "46059", "46005", "46002", "46001", "46066", "46035",
          "51002", "51003", "51004", "46072", "46073", "46078", "46085", "46089", "46050", "46029", "46022", "46028",
          "46042", "46047", "46086"]

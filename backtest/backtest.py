@@ -26,7 +26,7 @@ BUOYS = {"51101": "NW Hawaii 2", "51001": "NW Hawaii 1", "51000": "N Hawaii", "4
          "46078": "Albatross Bank", "46085": "Central Gulf of Alaska", "46089": "Tillamook OR", "46050": "Stonewall Bank OR",
          "46029": "Columbia River Bar", "46022": "Eel River CA", "46028": "Cape San Martin CA", "46042": "Monterey CA",
          "46047": "Tanner Bank CA", "46086": "San Clemente CA"}
-SEASONS = list(range(2004 if STATION == "370" else 1999, 2026)); SPLIT = 2015   # Brundage has no hourly depth before 2004
+SEASONS = list(range(1999 if STATION == "978" else 2004, 2026)); SPLIT = 2015   # only Bogus has hourly depth before 2003-04
 NDAY = 166                       # Nov 1 .. Apr 15 (non-leap)
 LAGS = range(0, 21); W = 3; NPERM = 4000
 rng = np.random.default_rng(978)
