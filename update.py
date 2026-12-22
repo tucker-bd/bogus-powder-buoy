@@ -1,6 +1,6 @@
 """Fetch forecasts, buoy and snow station data for each hill in hills.json and write one self-contained page per hill.
 Standard library only. Run: python3 update.py"""
-import datetime as dt, functools, json, math, pathlib, statistics as st, sys, urllib.request
+import datetime as dt, functools, json, math, pathlib, statistics as st, sys, urllib.request, time
 from zoneinfo import ZoneInfo
 import snow24, verify
 
@@ -9,14 +9,19 @@ MODELS = {"gfs05": "GFS (US)", "ncep_aigefs025": "AIGEFS (US AI)", "ecmwf_ifs025
 LEVELS = (3, 6, 12)
 SPANS = ((0, 3), (3, 10), (10, 16))
 
+DOWN = set()                    # sites that already failed three times this run get one try each after that
 @functools.lru_cache(None)      # hills share the same buoys
 def get(url, raw=False):
-    err = None
-    for _ in range(3):
+    err = None; site = url.split("/")[2]
+    for n in range(1 if site in DOWN else 3):
+        t0 = time.time()
         try:
-            b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "powder-page/1.0"}), timeout=60).read()
+            b = urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "powder-page/1.0"}), timeout=25).read()
             return b.decode() if raw else json.loads(b)
         except Exception as e: err = e
+        finally:
+            if time.time() - t0 > 8: print(f"slow: {time.time() - t0:.0f} s, try {n + 1}, {url[:90]} {url.split('models=')[-1][:20] if 'models=' in url else ''}", file=sys.stderr, flush=True)
+    if "timed out" in str(err): DOWN.add(site)
     raise RuntimeError(f"{url.split('?')[0]}: {err}")
 
 def station(h, today):
@@ -248,6 +253,13 @@ def score(h, today, fc, snow):
         if c: rows.append({"d": r["d"], "p": c[0], "mean": c[1], "new": r["new"]})
     return {"since": min(log) if log else None, "rows": rows}
 
+def last_station(path, today):
+    """The station readings already on the page, if under a week old, for when USDA doesn't answer."""
+    try: o = json.JSONDecoder().raw_decode(path.read_text().split("const D=", 1)[1])[0]
+    except (OSError, IndexError, ValueError): return [], None
+    ok = o.get("snow") and (today - dt.date.fromisoformat(o["snow"][-1]["d"])).days < 7
+    return (o["snow"], o["season"]) if ok else ([], None)
+
 def main():
     tpl = (ROOT / "template.html").read_text(); ok = False; hills = json.loads((ROOT / "hills.json").read_text())
     page_of = lambda i, h: "index.html" if i == 0 else h["slug"] + ".html"
@@ -257,7 +269,8 @@ def main():
             try: return fn()
             except Exception as e:
                 print(f"{h['slug']} {name}: {e!r}", file=sys.stderr); D["missing"].append(name); return empty
-        snow, spells, temp = part("snow station", lambda: station(h, today), ([], [], None))
+        snow, spells, temp = part("snow station", lambda: station(h, today), ([], [], None)); old = None
+        if not snow: snow, old = last_station(ROOT / page_of(i, h), today)
         D["fc"] = part("forecast models", lambda: forecast(h, today))
         if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); continue
         D["nws"] = part("National Weather Service", lambda: nws(h)); D["buoy"] = part("buoy", lambda: buoy(h, snow))
@@ -266,7 +279,7 @@ def main():
         hi = part("HRRR", lambda: hrrr(h, today)); D["spread"] = spread(D["fc"], D["nws"], hi, today)
         D["was"] = verify.yesterday(h, today, D["fc"])
         D["score"] = score(h, today, D["fc"], snow); verify.keep(h, today, D, snow); D["grade"] = part("grades", lambda: verify.grade(h["slug"])); D["snow"] = snow[-45:]
-        D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]}
+        D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]} if not old else old
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]
         blob = json.dumps(D, separators=(",", ":")).replace("<", "\\u003c")
