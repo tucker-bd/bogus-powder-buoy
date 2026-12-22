@@ -28,7 +28,7 @@ How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfec
 - NOAA's National Blend scored badly in the same check, but its archived files may not have been read correctly, so it was left out and not judged.
 
 ## Model check panel
-Compares our model runs with the Weather Service (tomorrow through three days out) and HRRR (tomorrow only), and shows each model's snow for days 4 to 10. These don't change the odds. Missing sources drop out of the table.
+Compares our model runs with the Weather Service (tomorrow through three days out) and HRRR (tomorrow only), and says how closely the models agree for days 4 to 10: "Little or no snow" when all are under 1 inch, "Pretty sure" when they are within 1 inch (or 40% of the highest), "Snow likely, amount unclear" when all say 1 inch or more, otherwise "Toss-up". Those cutoffs are judgment calls, not tested. These don't change the odds. Missing sources drop out of the table.
 
 ## Coast rule trial
 Adding wind, pressure trend and station temperature to the Oregon/Washington rule cut its error by a further 1 to 2 points at all three hills (`backtest/gated.py`). Used as an on/off gate it was right slightly more often but threw away 7 to 21 real powder windows per hill, so it's a blend, shown as a trial beside the old rule. No archive of past snow levels was available, so station temperature stands in.
