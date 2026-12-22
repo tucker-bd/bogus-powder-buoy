@@ -1,6 +1,6 @@
 """Fetch forecasts, buoy and snow station data for each hill in hills.json and write one self-contained page per hill.
 Standard library only. Run: python3 update.py"""
-import datetime as dt, json, math, pathlib, statistics as st, sys, urllib.request
+import datetime as dt, functools, json, math, pathlib, statistics as st, sys, urllib.request
 from zoneinfo import ZoneInfo
 import snow24
 
@@ -9,6 +9,7 @@ MODELS = {"gfs05": ("GFS (US)", "gfs_seamless"), "ecmwf_ifs025": ("ECMWF (Europe
 LEVELS = (3, 6, 12)
 SPANS = ((0, 3), (3, 10), (10, 16))
 
+@functools.lru_cache(None)      # hills share the same buoys
 def get(url, raw=False):
     err = None
     for _ in range(3):
@@ -22,7 +23,7 @@ def station(h, today):
     y = today.year if today.month >= 10 else today.year - 1
     u = ("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=" + h["snotel"] +
          f"&elements=WTEQ,SNWD,PREC,TOBS&duration=DAILY&beginDate={y}-10-01&endDate={today}")
-    s = {e["stationElement"]["elementCode"]: {v["date"][:10]: v.get("value") for v in e["values"]} for e in get(u)[0]["data"]}
+    raw = get(u)[0]["data"]; s = {e["stationElement"]["elementCode"]: {v["date"][:10]: v.get("value") for v in e["values"]} for e in raw}
     out, prev = [], None
     for d in sorted(s["SNWD"]):
         r = {"d": d, "depth": s["SNWD"][d], "swe": s["WTEQ"].get(d), "prec": s["PREC"].get(d)}
@@ -32,7 +33,7 @@ def station(h, today):
     b = f"{y}-10-30" if today.isoformat() > f"{y}-10-30" else f"{y}-10-01"
     data = get("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=" + h["snotel"] +
                f"&elements=WTEQ,SNWD,PREC&duration=HOURLY&beginDate={b}%2000:00&endDate={today}%2023:00")[0]["data"]
-    g = snow24.gains(data); best = snow24.by_day(g); end = max(g)                     # most in any 24 hours, snow24.py
+    g = snow24.gains(data, raw); best = snow24.by_day(g); end = max(g)                     # most in any 24 hours, snow24.py
     rows = {r["d"]: r for r in out}
     for d, v in best.items():
         if end >= dt.datetime(d.year, d.month, d.day, 23): rows.setdefault(d.isoformat(), {"d": d.isoformat(), "depth": None})["new"] = v
@@ -189,8 +190,9 @@ def score(h, today, fc, snow):
     return {"since": min(log) if log else None, "rows": rows}
 
 def main():
-    tpl = (ROOT / "template.html").read_text(); ok = True
-    for i, h in enumerate(json.loads((ROOT / "hills.json").read_text())):
+    tpl = (ROOT / "template.html").read_text(); ok = False; hills = json.loads((ROOT / "hills.json").read_text())
+    page_of = lambda i, h: "index.html" if i == 0 else h["slug"] + ".html"
+    for i, h in enumerate(hills):
         today = dt.datetime.now(ZoneInfo(h["tz"])).date(); D = {"hill": h, "today": today.isoformat(), "missing": []}
         def part(name, fn, empty=None):
             try: return fn()
@@ -198,16 +200,17 @@ def main():
                 print(f"{h['slug']} {name}: {e!r}", file=sys.stderr); D["missing"].append(name); return empty
         snow, spells = part("snow station", lambda: station(h, today), ([], []))
         D["wet"] = wetness(h, snow); D["fc"] = part("forecast models", lambda: forecast(h, today, D["wet"]))
-        if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); ok = False; continue
+        if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); continue
         D["nws"] = part("National Weather Service", lambda: nws(h)); D["buoy"] = part("buoy", lambda: buoy(h, snow))
         if h.get("coast") and (today.month >= 11 or (today.month, today.day) <= (4, 12)):   # tested Nov 1 - Apr 12 only
             D["coast"] = part("coast buoys", lambda: coast(h, snow))
         D["score"] = score(h, today, D["fc"], snow); D["snow"] = snow[-45:]
         D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]}
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
+        D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]
         blob = json.dumps(D, separators=(",", ":")).replace("<", "\\u003c")
-        page = tpl.replace("__HILL__", h["name"]).replace("/*DATA*/null", blob)
-        (ROOT / ("index.html" if i == 0 else h["slug"] + ".html")).write_text(page); print(h["slug"], "ok", "missing:", D["missing"] or "none")
+        page = tpl.replace("__HILL__", h["name"]).replace("__SHORT__", h["short"]).replace("__WINTERS__", str(h["winters"])).replace("/*DATA*/null", blob)
+        (ROOT / page_of(i, h)).write_text(page); ok = True; print(h["slug"], "ok", "missing:", D["missing"] or "none")
     sys.exit(0 if ok else 1)
 
 if __name__ == "__main__": main()

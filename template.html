@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Bogus Buoy</title>
+<title>The Bogus Buoy: __HILL__</title>
 <meta name="description" content="Educated guesses about powder days at __HILL__, from weather models, coast buoys and one very optimistic buoy near Hawaii.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -11,7 +11,8 @@ h1,h2,.big{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:
 h1{font-size:clamp(34px,6vw,52px);max-width:19ch}h2{font-size:32px;margin-bottom:10px}p{margin:0 0 12px;max-width:68ch}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
 .hero{background:var(--sky);color:var(--on);padding-bottom:0;position:relative;overflow:hidden}
-.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-weight:600}.top span+span{font-weight:400}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px;font-weight:600}#when{font-weight:400}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}.top nav a{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #fff;text-decoration:none}.top nav a[aria-current]{background:#fff;color:#0b4c5b}#when{align-self:center}
 .lead{margin-top:12px;font-size:18px}
 .seg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
 button{font:600 16px Barlow,"Segoe UI",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid #fff;background:none;color:#fff;cursor:pointer}
@@ -35,7 +36,7 @@ a{color:inherit}
 @media(max-width:760px){.three,.two{grid-template-columns:minmax(0,1fr);gap:24px}.days .in span,.pct{display:none}.c b{font-size:13px}.days .in{font-size:13px}.days b{font-size:14px}table{font-size:14px}}
 </style></head><body>
 <header class="band hero"><svg class="ridge" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 210 C90 190 140 120 230 130 S360 60 450 50 S600 120 690 95 S860 170 1000 120 V300 H0Z"/></svg>
-<div class="in" style="position:relative;z-index:1"><div class="top"><span>Powder odds for __HILL__</span><span id="when"></span></div>
+<div class="in" style="position:relative;z-index:1"><div class="top"><nav id="nav" aria-label="Ski hill"></nav><span id="when"></span></div>
 <h1>The Bogus Buoy</h1>
 <p class="lead">The science is a little bogus. We ask a buoy near Hawaii, a few thousand miles from the nearest lift line, whether you should call in sick in two weeks. The idea was inspired by Utah’s Powder Buoy, and the weather models do the real homework. Call it an educated guess.</p>
 <h2 id="head" style="font-size:clamp(28px,4.5vw,40px);margin:26px 0 0"></h2><p class="lead" id="lead" style="margin-top:8px"></p>
@@ -51,16 +52,17 @@ a{color:inherit}
 <div><p style="font-weight:600;margin:0">Highest waves each day, in feet</p><div id="waves"></div><p id="wt" class="mut" style="min-height:48px" aria-live="polite"></p><div id="pops"></div></div></div></section>
 <section class="band"><div class="in two"><div><h2>Scorecard</h2><p id="sc"></p><p id="sl"></p></div><div id="st"></div></div></section>
 <section class="band tint"><div class="in"><h2>How it works</h2>
-<p>The forecast runs three weather models many times each with slightly different starts, then counts how many runs drop enough snow. Precipitation is adjusted to match what the snow station has measured over the last 90 days, and turned into snow depth using 27 winters of readings there. Days past 10 are shown fainter because models lose their grip that far out.</p>
+<p>The forecast runs three weather models many times each with slightly different starts, then counts how many runs drop enough snow. Precipitation is adjusted to match what the snow station has measured over the last 90 days, and turned into snow depth using __WINTERS__ winters of readings there. Days past 10 are shown fainter because models lose their grip that far out.</p>
 <p>The buoy watch borrows from <a href="https://www.skimag.com/culture/the-powder-buoy-storm-predictions-explained/">The Powder Buoy</a>, which ties wave spikes near Hawaii to Utah storms about two weeks later. This page isn't connected with it. The buoys don't change the forecast above.</p>
-<p>The coast watch uses five buoys off Oregon and Washington. High waves and low pressure there mean a storm is coming ashore, and Bogus is often next. Its rule was set on winters through 2014-15 and then checked on the 11 winters after that.</p>
-<p>Snow counts as powder when any 24 hours adds 6 inches, credited to the day it finishes. It's measured by how much deeper the station's snow gets, and snow settles, so it usually reads lower than the resort's report. This page isn't run by or connected with Bogus Basin. For fun and trip planning only. Check the resort before you go.</p>
+<p>The coast watch uses five buoys off Oregon and Washington. High waves and low pressure there mean a storm is coming ashore, and __SHORT__ is often next. Its rule was set on winters through 2014-15 and then checked on the 11 winters after that.</p>
+<p>Snow counts as powder when any 24 hours adds 6 inches, credited to the day it finishes. It's measured by how much deeper the station's snow gets, and snow settles, so it usually reads lower than the resort's report. This page isn't run by or connected with __HILL__. For fun and trip planning only. Check the resort before you go.</p>
 <p class="mut" id="src"></p></div></section>
 <script>{
 const D=/*DATA*/null,$=i=>document.getElementById(i),H=D.hill,F=D.fc,B=D.buoy;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const day=(d,o)=>new Date(d+'T12:00').toLocaleDateString('en-US',o),md=d=>day(d,{month:'short',day:'numeric'}),wmd=d=>day(d,{weekday:'long',month:'long',day:'numeric'});
 const pc=p=>p==null?'n/a':p>0&&p<.01?'<1%':Math.round(p*100)+'%';
+$('nav').innerHTML=D.hills.map(x=>`<a href="${esc(x.url)}"${x.here?' aria-current="page"':''}>${esc(x.name)}</a>`).join('');
 const age=(Date.now()-new Date(D.built))/36e5;
 $('when').textContent='Updated '+new Date(D.built).toLocaleString('en-US',{weekday:'short',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+(age>30?' (out of date)':'');
 const top=F.days.reduce((a,b)=>b.p[6]>a.p[6]?b:a),t=top.p[6];
@@ -82,7 +84,7 @@ const N=D.nws;
 if(N){const k=Object.keys(N.snow).filter(d=>d>=D.today).slice(0,3);$('nws').innerHTML='<tr><th>Day</th><th>New snow</th><th>Snow level</th></tr>'+k.map(d=>`<tr><td>${day(d,{weekday:'short',month:'short',day:'numeric'})}</td><td>${N.snow[d]} in</td><td>${N.level[d]!=null?N.level[d].toLocaleString()+' ft':'n/a'}</td></tr>`).join('');
 $('text').innerHTML=N.text.map(p=>`<dt>${esc(p.name)}</dt><dd>${esc(p.text)}</dd>`).join('')}else $('nws').innerHTML='<tr><td>The National Weather Service didn’t answer on the last update.</td></tr>';
 const W=H.buoy.windows,w2=W[W.length-1];
-$('odds').innerHTML=W.map(w=>`<div style="font-weight:600">${w.from} to ${w.to} days later (${esc(w.note)})</div><div class="odds"><span>After a pop</span><i style="width:${w.hits/w.pops*200}%;max-width:100%"></i><span>${pc(w.hits/w.pops)}</span><span>By luck</span><i class="l" style="width:${w.luck*200}%"></i><span>${pc(w.luck)}</span></div>`).join('')+`<p>Share of pops followed by ${H.powder_in} inches in 24 hours, from ${W[0].pops} pops since 2009. That’s about what a dartboard would get you, hence the name.</p>`;
+$('odds').innerHTML=W.map(w=>`<div style="font-weight:600">${w.from} to ${w.to} days later (${esc(w.note)})</div><div class="odds"><span>After a pop</span><i style="width:${w.hits/w.pops*200}%;max-width:100%"></i><span>${pc(w.hits/w.pops)}</span><span>By luck</span><i class="l" style="width:${w.luck*200}%"></i><span>${pc(w.luck)}</span></div>`).join('')+`<p>Share of pops followed by ${H.powder_in} inches in 24 hours, from ${W[0].pops} pops since 2009. ${esc(H.verdict)}</p>`;
 if(B){const live=B.pops.filter(p=>p.to>=D.today);
 $('bh').textContent=live.length?`Hawaii long shot: popped ${md(live[live.length-1].d)}`:'Hawaii long shot: no active pop';
 $('bp').textContent=(live.length?`If it means anything here, watch ${live.map(p=>md(p.from)+' to '+md(p.to)).join(' and ')}. `:'')+`Buoy ${H.buoy.id} sits ${H.buoy.where}. Waves are ${B.now} ft now. A pop is a day that reaches ${H.buoy.pop_ft} ft after dropping to ${H.buoy.pop_ft*H.buoy.drop} ft or less in the four days before. Big waves without that quiet spell don’t count.`;
@@ -97,7 +99,7 @@ else{$('bh').textContent='Hawaii long shot';$('bp').textContent='The buoy didn�
  const C=D.coast,NM={46005:'Far off Washington',46002:'Far off Oregon',46089:'Off Tillamook',46050:'Off Newport',46029:'Columbia River mouth'};
 if(C){$('coast').hidden=false;const R=C.rows,z=R[R.length-1],q=z.p[6],n=C.normal[6];
 $('ch').textContent='Oregon and Washington buoys: '+(q>=C.high[0]?'stormy offshore':q>n*1.2?'more active than usual':q<=C.low[0]?'quiet':'about normal');
-const m=Math.max(q,n)*110;$('co').innerHTML=`<p>The short-range buoys: storms that hit the coast often reach Bogus 1 to 3 days later.</p><div style="font-weight:600">${H.powder_in} inches in 24 hours, next 3 days</div><div class="odds"><span>Buoys say</span><i style="width:${q/m*10000}%"></i><span>${pc(q)}</span><span>Normal</span><i class="l" style="width:${n/m*10000}%"></i><span>${pc(n)}</span></div>`;
+const m=Math.max(q,n)*110;$('co').innerHTML=`<p>The short-range buoys: storms that hit the coast often reach ${esc(H.short)} 1 to 3 days later.</p><div style="font-weight:600">${H.powder_in} inches in 24 hours, next 3 days</div><div class="odds"><span>Buoys say</span><i style="width:${q/m*10000}%"></i><span>${pc(q)}</span><span>Normal</span><i class="l" style="width:${n/m*10000}%"></i><span>${pc(n)}</span></div>`;
 $('cp').textContent=`Odds of 3 inches: ${pc(z.p[3])}, against ${pc(C.normal[3])} normally. In the 11 winters used to check it, a powder day followed ${pc(C.high[1])} of the time on the buoys’ stormiest tenth of days and ${pc(C.low[1])} on the quietest quarter. `+(Math.abs(q-F.spans[0].p)>=.1?`The forecast models say ${pc(F.spans[0].p)} for the next three days. They track where the storm goes and the buoys can’t, so go with the models.`:'The forecast models roughly agree.');
 const dr=()=>{const e=$('cw'),w=e.clientWidth,h=230,l=40,b=26,k=R.length,M=Math.max(.3,...R.map(x=>x.p[6]))*1.2,X=i=>l+i*(w-l-14)/(k-1),Y=v=>h-b-v/M*(h-b-14);
 e.innerHTML=`<svg width="${w}" height="${h}" role="img" aria-label="Daily odds from the coast buoys">`+[0,.1,.2,.3,.4,.5].filter(v=>v<M).map(v=>`<line x1="${l}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${l-8}" y="${Y(v)+5}" text-anchor="end">${v*100}%</text>`).join('')+`<path d="M${R.map((x,i)=>X(i)+' '+Y(x.p[6])).join('L')}" fill="none" stroke="var(--wave)" stroke-width="2.5" stroke-linejoin="round"/>`+R.map((x,i)=>x.new>=H.powder_in?`<circle cx="${X(i)}" cy="${Y(x.p[6])}" r="6" fill="var(--pop)" stroke="var(--bg)" stroke-width="2"/>`:'').join('')+`<line id="cc" y1="10" y2="${h-b}" stroke="var(--mut)" visibility="hidden"/>`+[0,k>>1,k-1].map((i,j)=>`<text x="${X(i)}" y="${h-6}" text-anchor="${['start','middle','end'][j]}">${md(R[i].d)}</text>`).join('')+'</svg>';

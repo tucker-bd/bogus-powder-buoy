@@ -3,59 +3,59 @@ usual peak ft
 spread
  {'46005': 5.6, '46002': 5.2, '46089': 5.0, '46050': 5.2, '46029': 5.2}
 
-== 6 in day within the next 1-3 days: normal 15.5% older, 17.5% newer; 2464/1682 days
-  waves           graded on newer winters: ranking score 0.579 (0.5 = coin flip, 95% 0.54-0.61), error cut vs normal +1.3%
-  pressure        graded on newer winters: ranking score 0.630 (0.5 = coin flip, 95% 0.58-0.68), error cut vs normal +2.0%
-  waves+pressure  graded on newer winters: ranking score 0.631 (0.5 = coin flip, 95% 0.58-0.68), error cut vs normal +2.2%
+== 6 in day within the next 1-3 days: normal 15.9% older, 17.2% newer; 2566/1748 days
+  waves           graded on newer winters: ranking score 0.581 (0.5 = coin flip, 95% 0.54-0.62), error cut vs normal +1.4%
+  pressure        graded on newer winters: ranking score 0.634 (0.5 = coin flip, 95% 0.59-0.68), error cut vs normal +2.2%
+  waves+pressure  graded on newer winters: ranking score 0.635 (0.5 = coin flip, 95% 0.59-0.68), error cut vs normal +2.3%
   by coast-wave level (cuts from older winters)
            older n  older  newer n  newer
-calm half     1232  0.108      878  0.140
-50-80%         739  0.187      506  0.198
-80-93%         320  0.212      202  0.193
-top 7%         173  0.249       96  0.333 
-  cuts [-0.13  0.77  1.54]
-  exactly 1 day(s) later: high coast waves (top 20%) 17.2% vs other days 8.2%
-  exactly 2 day(s) later: high coast waves (top 20%) 15.4% vs other days 8.8%
-  exactly 3 day(s) later: high coast waves (top 20%) 13.9% vs other days 9.2%
-  46005 alone: ranking score older 0.606 newer 0.594
-  46002 alone: ranking score older 0.642 newer 0.599
-  46089 alone: ranking score older 0.636 newer 0.572
-  46050 alone: ranking score older 0.605 newer 0.584
-  46029 alone: ranking score older 0.598 newer 0.567
+calm half     1283  0.112      922  0.138
+50-80%         770  0.194      521  0.194
+80-93%         333  0.213      208  0.192
+top 7%         180  0.244       97  0.340 
+  cuts [-0.12  0.78  1.54]
+  exactly 1 day(s) later: high coast waves (top 20%) 18.6% vs other days 8.5%
+  exactly 2 day(s) later: high coast waves (top 20%) 15.9% vs other days 9.1%
+  exactly 3 day(s) later: high coast waves (top 20%) 14.0% vs other days 9.5%
+  46005 alone: ranking score older 0.605 newer 0.599
+  46002 alone: ranking score older 0.642 newer 0.601
+  46089 alone: ranking score older 0.629 newer 0.575
+  46050 alone: ranking score older 0.600 newer 0.586
+  46029 alone: ranking score older 0.593 newer 0.572
 
-== 3 in day within the next 1-3 days: normal 31.9% older, 36.5% newer; 2464/1682 days
-  waves           graded on newer winters: ranking score 0.613 (0.5 = coin flip, 95% 0.58-0.64), error cut vs normal +3.4%
-  pressure        graded on newer winters: ranking score 0.674 (0.5 = coin flip, 95% 0.63-0.71), error cut vs normal +8.5%
-  waves+pressure  graded on newer winters: ranking score 0.674 (0.5 = coin flip, 95% 0.63-0.72), error cut vs normal +8.5%
+== 3 in day within the next 1-3 days: normal 33.0% older, 36.3% newer; 2566/1748 days
+  waves           graded on newer winters: ranking score 0.613 (0.5 = coin flip, 95% 0.58-0.64), error cut vs normal +3.5%
+  pressure        graded on newer winters: ranking score 0.675 (0.5 = coin flip, 95% 0.64-0.71), error cut vs normal +8.5%
+  waves+pressure  graded on newer winters: ranking score 0.677 (0.5 = coin flip, 95% 0.64-0.71), error cut vs normal +8.6%
   by coast-wave level (cuts from older winters)
            older n  older  newer n  newer
-calm half     1232  0.248      878  0.289
-50-80%         739  0.364      506  0.415
-80-93%         320  0.409      202  0.450
-top 7%         173  0.457       96  0.615 
-  cuts [-0.13  0.77  1.54]
-  exactly 1 day(s) later: high coast waves (top 20%) 37.5% vs other days 18.9%
-  exactly 2 day(s) later: high coast waves (top 20%) 33.2% vs other days 20.4%
-  exactly 3 day(s) later: high coast waves (top 20%) 29.7% vs other days 21.1%
-  46005 alone: ranking score older 0.600 newer 0.614
-  46002 alone: ranking score older 0.610 newer 0.632
-  46089 alone: ranking score older 0.594 newer 0.620
-  46050 alone: ranking score older 0.609 newer 0.610
-  46029 alone: ranking score older 0.591 newer 0.608
+calm half     1283  0.253      922  0.287
+50-80%         770  0.386      521  0.417
+80-93%         333  0.420      208  0.447
+top 7%         180  0.478       97  0.619 
+  cuts [-0.12  0.78  1.54]
+  exactly 1 day(s) later: high coast waves (top 20%) 40.2% vs other days 19.7%
+  exactly 2 day(s) later: high coast waves (top 20%) 34.4% vs other days 21.2%
+  exactly 3 day(s) later: high coast waves (top 20%) 30.8% vs other days 21.9%
+  46005 alone: ranking score older 0.608 newer 0.617
+  46002 alone: ranking score older 0.615 newer 0.633
+  46089 alone: ranking score older 0.603 newer 0.618
+  46050 alone: ranking score older 0.613 newer 0.611
+  46029 alone: ranking score older 0.596 newer 0.610
 
 == live rule, newer winters only ==
 6 in
-                   days   said  happened
-(0.0441, 0.0999]   421  0.082     0.086
-(0.0999, 0.137]    420  0.118     0.152
-(0.137, 0.196]     420  0.164     0.212
-(0.196, 0.264]     252  0.227     0.234
-(0.264, 0.577]     169  0.327     0.272
-3 in
                   days   said  happened
-(0.0806, 0.211]   421  0.170     0.192
-(0.211, 0.295]    420  0.254     0.317
-(0.295, 0.419]    420  0.350     0.402
-(0.419, 0.529]    252  0.468     0.516
-(0.529, 0.845]    169  0.618     0.598
-{'ids': ['46005', '46002', '46089', '46050', '46029'], 'wave': {'46005': [np.float64(14.64), np.float64(5.6)], '46002': [np.float64(13.28), np.float64(5.24)], '46089': [np.float64(12.51), np.float64(5.03)], '46050': [np.float64(12.37), np.float64(5.2)], '46029': [np.float64(12.41), np.float64(5.22)]}, 'pres': {'46005': [np.float64(1010.0), np.float64(12.4)], '46002': [np.float64(1014.1), np.float64(10.98)], '46089': [np.float64(1012.4), np.float64(10.79)], '46050': [np.float64(1014.1), np.float64(9.17)], '46029': [np.float64(1012.7), np.float64(9.88)]}, 'w6': [-1.7991, 0.0868, -0.5171], 'normal6': 0.175, 'low': [0.1, 0.086], 'high': [0.264, 0.272], 'w3': [-0.8308, 0.0109, -0.6909], 'normal3': 0.365}
+(0.0458, 0.103]   437  0.085     0.082
+(0.103, 0.14]     437  0.121     0.151
+(0.14, 0.2]       437  0.167     0.206
+(0.2, 0.265]      262  0.229     0.240
+(0.265, 0.571]    175  0.327     0.263
+3 in
+                 days   said  happened
+(0.0875, 0.22]   437  0.179     0.188
+(0.22, 0.303]    437  0.263     0.304
+(0.303, 0.428]   437  0.360     0.419
+(0.428, 0.536]   262  0.476     0.508
+(0.536, 0.85]    175  0.620     0.594
+{'ids': ['46005', '46002', '46089', '46050', '46029'], 'wave': {'46005': [np.float64(14.64), np.float64(5.6)], '46002': [np.float64(13.28), np.float64(5.24)], '46089': [np.float64(12.51), np.float64(5.03)], '46050': [np.float64(12.37), np.float64(5.2)], '46029': [np.float64(12.41), np.float64(5.22)]}, 'pres': {'46005': [np.float64(1010.0), np.float64(12.4)], '46002': [np.float64(1014.1), np.float64(10.98)], '46089': [np.float64(1012.4), np.float64(10.79)], '46050': [np.float64(1014.1), np.float64(9.17)], '46029': [np.float64(1012.7), np.float64(9.88)]}, 'w6': [-1.7751, 0.0711, -0.5162], 'normal6': 0.172, 'low': [0.103, 0.082], 'high': [0.265, 0.263], 'w3': [-0.7849, 0.0485, -0.659], 'normal3': 0.363}

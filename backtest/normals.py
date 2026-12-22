@@ -9,7 +9,7 @@ for k in (3, 7, 6):
 new = B.snow().new; G = B.grid(new >= 6); print("days a 24-hour spell of 6 in ended, per winter", round(G.sum(1).mean(), 1), "missing days", int(B.grid(new.isna()).sum()))
 c = [len([1 for t, v in snow24.storms({t: v for t, v in g.items() if pd.Timestamp(y, 11, 1) <= t < pd.Timestamp(y + 1, 4, 16)}, 6)]) for y in B.SEASONS]
 print("separate powder days per winter", c, "mean", round(np.mean(c), 1))
-d = json.load(open(B.D / "snotel_978.json"))[0]["data"]; s = {e["stationElement"]["elementCode"]: pd.Series({pd.Timestamp(v["date"]): v.get("value") for v in e["values"]}).astype(float) for e in d}["SNWD"]
+d = json.load(open(B.D / f"snotel_{B.STATION}.json"))[0]["data"]; s = {e["stationElement"]["elementCode"]: pd.Series({pd.Timestamp(v["date"]): v.get("value") for v in e["values"]}).astype(float) for e in d}["SNWD"]
 ok = n = 0
 for t, v in snow24.storms(g, 6):
     e = pd.Timestamp(t - pd.Timedelta(hours=1)).normalize(); lo, hi = s.get(e - pd.Timedelta(days=2)), max(s.get(e, 0), s.get(e + pd.Timedelta(days=1), 0))

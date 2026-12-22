@@ -1,18 +1,110 @@
 [
   {
-    "slug": "bogus", "name": "Bogus Basin", "place": "Boise, Idaho",
-    "lat": 43.764, "lon": -116.098, "elev_m": 1942, "tz": "America/Boise",
-    "snotel": "978:ID:SNTL", "snotel_ft": 6370, "powder_in": 6,
-    "wet_default": {"gfs05": 1.49, "ecmwf_ifs025": 1.14, "gem_global": 1.01},
-    "fluff": [[15, 7.6], [20, 7.5], [25, 6.5], [28, 6.3], [31, 5.8], [99, 5.0]],
+    "slug": "bogus",
+    "name": "Bogus Basin",
+    "place": "Boise, Idaho",
+    "lat": 43.764,
+    "lon": -116.098,
+    "elev_m": 1942,
+    "tz": "America/Boise",
+    "snotel": "978:ID:SNTL",
+    "snotel_ft": 6370,
+    "powder_in": 6,
+    "wet_default": {
+      "gfs05": 1.49,
+      "ecmwf_ifs025": 1.14,
+      "gem_global": 1.01
+    },
+    "fluff": [
+      [15, 7.6],
+      [20, 7.5],
+      [25, 6.5],
+      [28, 6.3],
+      [31, 5.8],
+      [99, 5.0]
+    ],
     "coast": "coast_bogus.json",
     "normal_spans": [0.163, 0.346, 0.305],
     "buoy": {
-      "id": "51101", "where": "186 nautical miles northwest of Kauai", "pop_ft": 15, "drop": 0.5,
+      "id": "51101",
+      "where": "186 nautical miles northwest of Kauai",
+      "pop_ft": 15,
+      "drop": 0.5,
       "windows": [
-        {"from": 12, "to": 14, "pops": 40, "hits": 8, "luck": 0.20, "note": "the Powder Buoy's own timing"},
-        {"from": 10, "to": 16, "pops": 40, "hits": 16, "luck": 0.36, "note": "a wider window"}
+        {
+          "from": 12,
+          "to": 14,
+          "pops": 40,
+          "hits": 8,
+          "luck": 0.21,
+          "note": "the Powder Buoy's own timing"
+        },
+        {
+          "from": 10,
+          "to": 16,
+          "pops": 40,
+          "hits": 17,
+          "luck": 0.37,
+          "note": "a wider window"
+        }
       ]
-    }
+    },
+    "short": "Bogus",
+    "winters": 27,
+    "verdict": "That’s about what a dartboard would get you, hence the name."
+  },
+  {
+    "slug": "brundage",
+    "name": "Brundage Mountain",
+    "place": "McCall, Idaho",
+    "lat": 45.005,
+    "lon": -116.155,
+    "elev_m": 1914,
+    "tz": "America/Boise",
+    "snotel": "370:ID:SNTL",
+    "snotel_ft": 6280,
+    "powder_in": 6,
+    "wet_default": {
+      "gfs05": 1.69,
+      "ecmwf_ifs025": 1.47,
+      "gem_global": 1.11
+    },
+    "fluff": [
+      [15, 8.0],
+      [20, 7.5],
+      [25, 6.5],
+      [28, 6.0],
+      [31, 6.0],
+      [99, 4.7]
+    ],
+    "coast": "coast_brundage.json",
+    "normal_spans": [0.202, 0.413, 0.365],
+    "buoy": {
+      "id": "51101",
+      "where": "186 nautical miles northwest of Kauai",
+      "pop_ft": 15,
+      "drop": 0.5,
+      "windows": [
+        {
+          "from": 12,
+          "to": 14,
+          "pops": 40,
+          "hits": 17,
+          "luck": 0.26,
+          "note": "the Powder Buoy's own timing"
+        },
+        {
+          "from": 10,
+          "to": 16,
+          "pops": 40,
+          "hits": 23,
+          "luck": 0.46,
+          "note": "a wider window"
+        }
+      ]
+    },
+    "short": "Brundage",
+    "winters": 22,
+    "verdict": "Better than luck on paper, and better than at Bogus. But 40 pops is a small sample, so it’s still a hunch."
   }
 ]

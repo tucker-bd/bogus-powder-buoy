@@ -1,21 +1,33 @@
 """Most new snow in any 24 hours, from a SNOTEL station's hourly readings. Shared by update.py and the backtests.
 A gain is depth now minus depth 24 hours ago, on 5-hour medians (one-hour sensor spikes drop out), and only counts if the
-station's water readings rose at least 0.2 in over the same 24 hours. Anything past 20 in of depth per inch of water is a sensor fault. Snow is credited to the day the 24 hours end."""
+station's water readings rose at least 0.2 in over the same 24 hours. Anything past 20 in of depth per inch of water is a sensor fault. Snow is credited to the day the 24 hours end.
+Depth sensors drop out most in heavy snow, so gaps up to 24 hours are bridged in a straight line, using USDA's checked daily
+value (the reading at the end of that day) as a midnight anchor. Skipping those hours would hide snowy days."""
 import datetime as dt, statistics as st
 H = dt.timedelta(hours=1)
 
-def clean(vals, hi):
+def clean(vals, hi, daily=()):
     v = {dt.datetime.fromisoformat(x["date"]): x["value"] for x in vals if x.get("value") is not None and 0 <= x["value"] <= hi}
+    lo, end = (min(v), max(v)) if v else (None, None)
+    for x in daily:
+        t = dt.datetime.fromisoformat(x["date"][:10]) + 24 * H
+        if x.get("value") is not None and 0 <= x["value"] <= hi and v and lo < t < end: v.setdefault(t, x["value"])
+    ts = sorted(v)
+    for a, b in zip(ts, ts[1:]):
+        n = round((b - a) / H)
+        if 1 < n <= 25:
+            for i in range(1, n): v[a + i * H] = v[a] + (v[b] - v[a]) * i / n
     out = {}
     for t in v:
         w = [v[u] for u in (t - 2 * H, t - H, t, t + H, t + 2 * H) if u in v]
         if len(w) >= 3: out[t] = st.median(w)
     return out
 
-def gains(data):
-    """{hour: inches gained over the 24 hours ending then} from the API's 'data' list."""
+def gains(data, daily=()):
+    """{hour: inches gained over the 24 hours ending then} from the API's hourly and daily 'data' lists."""
     s = {e["stationElement"]["elementCode"]: e["values"] for e in data}
-    d, w, p = clean(s.get("SNWD", []), 250), clean(s.get("WTEQ", []), 100), clean(s.get("PREC", []), 100); out = {}
+    q = {e["stationElement"]["elementCode"]: e["values"] for e in daily}
+    d, w, p = (clean(s.get(k, []), hi, q.get(k, [])) for k, hi in (("SNWD", 250), ("WTEQ", 100), ("PREC", 100))); out = {}
     for t in d:
         a = t - 24 * H
         if a not in d: continue
@@ -23,7 +35,7 @@ def gains(data):
         if not water: continue
         gain, w24 = max(0, d[t] - d[a]), max(water)
         if gain >= 3 and gain > 20 * w24: continue            # too fluffy to be snow: a glitching depth sensor, so unknown
-        out[t] = gain if w24 >= .2 else 0
+        out[t] = round(gain, 1) if w24 >= .195 else 0
     return out
 
 def by_day(g):

@@ -1,9 +1,9 @@
-"""Does a wave-height "pop" at a Pacific buoy predict a powder day at Bogus Basin?
+"""Does a wave-height "pop" at a Pacific buoy predict a powder day at an Idaho ski hill? (STATION=370 for Brundage, default Bogus Basin)
 
 Rules fixed before results were looked at:
-  Powder day  6 in or more in any 24 hours ending that day at SNOTEL 978 (rule in snow24.py)
+  Powder day  6 in or more in any 24 hours ending that day at the hill's SNOTEL station (rule in snow24.py)
               First run on midnight-to-midnight totals; switched to any-24-hours afterwards, at the owner's request
-  Season      Nov 1 - Apr 15, winters 1999-00 to 2025-26
+  Season      Nov 1 - Apr 15, winters 1999-00 to 2025-26 (from 2004-05 at Brundage)
   Pop         daily peak wave height >= T ft after a daily peak <= R x T in the prior 4 days,
               at least 4 days since the last pop
   Hit         a powder day in the 3-day window starting L days after the pop
@@ -12,12 +12,13 @@ Rules fixed before results were looked at:
   Search      every buoy/T/R/lag picked on winters to 2014-15, then checked on 2015-16 onward
 p-values shuffle whole winters, so storm clustering inside a winter is kept.
 """
-import json, multiprocessing as mp, pathlib, sys
+import json, multiprocessing as mp, os, pathlib, sys
 import numpy as np, pandas as pd
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
 import snow24
 D = pathlib.Path(__file__).parent / "data"
+STATION = os.environ.get("STATION", "978"); HOURLY = "hourly_" if STATION == "978" else f"hourly_{STATION}_"
 BUOYS = {"51101": "NW Hawaii 2", "51001": "NW Hawaii 1", "51000": "N Hawaii", "46006": "SE Papa",
          "46059": "W California", "46005": "W Washington", "46002": "W Oregon",
          "46001": "Gulf of Alaska", "46066": "S Kodiak", "46035": "Bering Sea",
@@ -25,7 +26,7 @@ BUOYS = {"51101": "NW Hawaii 2", "51001": "NW Hawaii 1", "51000": "N Hawaii", "4
          "46078": "Albatross Bank", "46085": "Central Gulf of Alaska", "46089": "Tillamook OR", "46050": "Stonewall Bank OR",
          "46029": "Columbia River Bar", "46022": "Eel River CA", "46028": "Cape San Martin CA", "46042": "Monterey CA",
          "46047": "Tanner Bank CA", "46086": "San Clemente CA"}
-SEASONS = list(range(1999, 2026)); SPLIT = 2015
+SEASONS = list(range(2004 if STATION == "370" else 1999, 2026)); SPLIT = 2015   # Brundage has no hourly depth before 2004
 NDAY = 166                       # Nov 1 .. Apr 15 (non-leap)
 LAGS = range(0, 21); W = 3; NPERM = 4000
 rng = np.random.default_rng(978)
@@ -46,12 +47,12 @@ def buoy(b):
 
 def hourly():
     """Hourly 24-hour gains for every winter."""
-    g = {}
-    for y in SEASONS: g.update(snow24.gains(json.loads((D / f"hourly_{y}.json").read_text())[0]["data"]))
+    g = {}; day = json.loads((D / f"snotel_{STATION}.json").read_text())[0]["data"]
+    for y in SEASONS: g.update(snow24.gains(json.loads((D / f"{HOURLY}{y}.json").read_text())[0]["data"], day))
     return g
 
 def snow():
-    d = json.load(open(D / "snotel_978.json"))[0]["data"]
+    d = json.load(open(D / f"snotel_{STATION}.json"))[0]["data"]
     s = pd.DataFrame({e["stationElement"]["elementCode"]:
                       pd.Series({v["date"]: v.get("value") for v in e["values"]}) for e in d}).astype(float)
     s.index = pd.to_datetime(s.index); s = s.sort_index().asfreq("D")
