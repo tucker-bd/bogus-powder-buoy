@@ -1,5 +1,5 @@
 """Do Oregon/Washington buoys warn of Bogus powder 1-3 days ahead?
-Fixed before looking: today's peak waves (and lowest pressure) at each buoy -> any 6 in day in the NEXT 1-3 days (today excluded).
+Fixed before looking: today's peak waves (and lowest pressure) at each buoy -> 6 in within any 24 hours of the NEXT 3 days (the 24 hours must start after today ends).
 Buoys: 46005, 46002 (offshore), 46089, 46050, 46029 (near shore). Fit on winters before 2015-16, graded on winters after.
 Coast waves = average of whichever of the five reported that day (at least two), each scaled by its own usual height and spread."""
 import numpy as np, pandas as pd
@@ -31,7 +31,12 @@ W = pd.DataFrame({b: B.buoy(b) for b in IDS}); P = pd.DataFrame({b: pressure(b) 
 days = pd.DatetimeIndex([d for y in B.SEASONS for d in pd.date_range(f"{y}-11-01", periods=B.NDAY - 3)])
 win = pd.Series([d.year if d.month > 8 else d.year - 1 for d in days], index=days)
 new = s.new.reindex(pd.date_range(s.index[0], s.index[-1]))
-fut = pd.concat([new.shift(-k) for k in (1, 2, 3)], axis=1).max(axis=1).reindex(days)
+hr = pd.Series(B.hourly()).sort_index(); hr = hr.reindex(pd.date_range(hr.index[0], hr.index[-1], freq="h"))
+def ahead(k):
+    """Most in any 24 hours lying wholly inside the k days after each day."""
+    n = 24 * (k - 1) + 1; r = hr.rolling(n, min_periods=int(n * .75)).max()
+    return pd.Series(r.reindex(days + pd.Timedelta(days=k + 1)).values, index=days)
+fut = ahead(3)
 tr = win < B.SPLIT
 def scale(F):
     F = F.reindex(days); m, sd = F[tr].mean(), F[tr].std(); z = (F - m) / sd

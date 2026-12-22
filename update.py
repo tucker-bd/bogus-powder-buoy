@@ -2,10 +2,12 @@
 Standard library only. Run: python3 update.py"""
 import datetime as dt, json, math, pathlib, statistics as st, sys, urllib.request
 from zoneinfo import ZoneInfo
+import snow24
 
 ROOT = pathlib.Path(__file__).parent
 MODELS = {"gfs05": ("GFS (US)", "gfs_seamless"), "ecmwf_ifs025": ("ECMWF (Europe)", "ecmwf_ifs025"), "gem_global": ("GEM (Canada)", "gem_seamless")}
 LEVELS = (3, 6, 12)
+SPANS = ((0, 3), (3, 10), (10, 16))
 
 def get(url, raw=False):
     err = None
@@ -26,10 +28,17 @@ def station(h, today):
         r = {"d": d, "depth": s["SNWD"][d], "swe": s["WTEQ"].get(d), "prec": s["PREC"].get(d)}
         if prev and None not in (r["depth"], prev["depth"], r["swe"], prev["swe"], r["prec"], prev["prec"]):
             r["wet"] = round(max(0, r["prec"] - prev["prec"]), 2)
-            water = max(r["swe"] - prev["swe"], r["wet"]); g = r["depth"] - prev["depth"]
-            r["new"] = max(0, g) if water >= .2 else 0      # same powder-day rule as backtest.py
         out.append(r); prev = r
-    return out
+    b = f"{y}-10-30" if today.isoformat() > f"{y}-10-30" else f"{y}-10-01"
+    data = get("https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=" + h["snotel"] +
+               f"&elements=WTEQ,SNWD,PREC&duration=HOURLY&beginDate={b}%2000:00&endDate={today}%2023:00")[0]["data"]
+    g = snow24.gains(data); best = snow24.by_day(g); end = max(g)                     # most in any 24 hours, snow24.py
+    rows = {r["d"]: r for r in out}
+    for d, v in best.items():
+        if end >= dt.datetime(d.year, d.month, d.day, 23): rows.setdefault(d.isoformat(), {"d": d.isoformat(), "depth": None})["new"] = v
+    nov = dt.datetime(y, 11, 1); H = dt.timedelta(hours=24)
+    spells = [{"a": (t - H).isoformat(), "b": t.isoformat(), "in": v} for t, v in snow24.storms({t: v for t, v in g.items() if t >= nov}, 2)]
+    return [rows[k] for k in sorted(rows)], spells
 
 def wetness(h, snow):
     """Gauge/model precipitation over the last ~90 days, so dry-running models are scaled to the hill."""
@@ -57,32 +66,39 @@ def forecast(h, today, wet):
             H = get(f"https://ensemble-api.open-meteo.com/v1/ensemble?latitude={h['lat']}&longitude={h['lon']}&elevation={h['elev_m']}"
                     f"&hourly=precipitation,temperature_2m&models={m}&forecast_days=16&timezone={h['tz']}")["hourly"]
         except RuntimeError as e: print("forecast:", e, file=sys.stderr); continue
-        mem = []
+        mem = []; idx = {}
+        for i, hr in enumerate(H["time"]): idx.setdefault(hr[:10], []).append(i)
         for k in H:
             if not k.startswith("precipitation"): continue
-            t = H.get(k.replace("precipitation", "temperature_2m")); tot, n = {}, {}
+            t = H.get(k.replace("precipitation", "temperature_2m")); tot, n, cum = {}, {}, [0.0]
             for i, (hr, p) in enumerate(zip(H["time"], H[k])):
-                if p is None or not t or t[i] is None: continue
-                d = hr[:10]; tot[d] = tot.get(d, 0) + snowfall(h, p * wet[m], t[i]); n[d] = n.get(d, 0) + 1
-            mem.append([tot[d] if n.get(d, 0) >= 20 else None for d in days])
+                miss = p is None or not t or t[i] is None; s = 0 if miss else snowfall(h, p * wet[m], t[i]); cum.append(cum[-1] + s)
+                if not miss: d = hr[:10]; tot[d] = tot.get(d, 0) + s; n[d] = n.get(d, 0) + 1
+            good = [d in idx and n.get(d, 0) >= 20 for d in days]
+            def peak(h0, i0, i1):                      # most in any 24 hours ending in hours i0..i1 and starting no earlier than h0
+                return max(cum[e] - cum[max(h0, e - 24)] for e in range(i0 + 1, i1 + 2))
+            mem.append({"day": [tot[d] if g else None for d, g in zip(days, good)],
+                        "max": [peak(0, idx[d][0], idx[d][-1]) if g else None for d, g in zip(days, good)],
+                        "span": [peak(idx[days[a]][0], idx[days[a]][0], max(idx[d][-1] for d, g in zip(days[a:b], good[a:b]) if g))
+                                 if days[a] in idx and sum(good[a:b]) >= (b - a) * .6 and good[a] else None for a, b in SPANS]})
         if mem: per[m] = mem
     if not per: return None
     out = []
     for i, d in enumerate(days):
-        v = {m: [x[i] for x in mem if x[i] is not None] for m, mem in per.items()}; v = {m: x for m, x in v.items() if x}
+        v, w = ({m: [x[f][i] for x in mem if x[f][i] is not None] for m, mem in per.items()} for f in ("day", "max")); v = {m: x for m, x in v.items() if x}
         if not v: continue
         allv = sorted(x for y in v.values() for x in y)
-        out.append({"d": d, "p": {str(L): round(st.mean(sum(a >= L for a in x) / len(x) for x in v.values()), 3) for L in LEVELS},
+        out.append({"d": d, "p": {str(L): round(st.mean(sum(a >= L for a in x) / len(x) for x in w.values() if x), 3) for L in LEVELS},
                     "mean": round(st.mean(st.mean(x) for x in v.values()), 1),
                     "lo": round(allv[int(.1 * len(allv))], 1), "hi": round(allv[int(.9 * len(allv))], 1),
                     "models": {MODELS[m][0]: round(st.mean(x), 1) for m, x in v.items()}})
     spans = []
-    for a, b in ((0, 3), (3, 10), (10, 16)):          # chance of at least one powder day in the span
+    for j, (a, b) in enumerate(SPANS):                 # chance of at least one powder day in the span
         q = []
         for mem in per.values():
-            full = [x[a:b] for x in mem if sum(z is not None for z in x[a:b]) >= (b - a) * .6]
-            if full: q.append(sum(any(z is not None and z >= h["powder_in"] for z in x) for x in full) / len(full))
-        spans.append({"from": a, "to": b, "p": round(st.mean(q), 3) if q else None, "normal": round(1 - (1 - h["normal_day_chance"]) ** (b - a), 3)})
+            full = [x["span"][j] for x in mem if x["span"][j] is not None]
+            if full: q.append(sum(z >= h["powder_in"] for z in full) / len(full))
+        spans.append({"from": a, "to": b, "p": round(st.mean(q), 3) if q else None, "normal": h["normal_spans"][j]})
     return {"days": out, "spans": spans, "members": sum(len(x) for x in per.values())}
 
 def nws(h):
@@ -162,7 +178,7 @@ def coast(h, snow):
 
 def score(h, today, fc, snow):
     """Keep the first forecast of each day, then grade the 3-days-ahead call against the station."""
-    f = ROOT / "log" / f"{h['slug']}.json"; log = json.loads(f.read_text()) if f.exists() else {}
+    f = ROOT / "log" / f"{h['slug']}-24h.json"; log = json.loads(f.read_text()) if f.exists() else {}
     if fc: log.setdefault(today.isoformat(), {x["d"]: [x["p"]["6"], x["mean"]] for x in fc["days"]})
     f.write_text(json.dumps(log, separators=(",", ":"), sort_keys=True).replace('},"', '},\n"') + "\n")
     rows = []
@@ -180,14 +196,14 @@ def main():
             try: return fn()
             except Exception as e:
                 print(f"{h['slug']} {name}: {e!r}", file=sys.stderr); D["missing"].append(name); return empty
-        snow = part("snow station", lambda: station(h, today), [])
+        snow, spells = part("snow station", lambda: station(h, today), ([], []))
         D["wet"] = wetness(h, snow); D["fc"] = part("forecast models", lambda: forecast(h, today, D["wet"]))
         if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); ok = False; continue
         D["nws"] = part("National Weather Service", lambda: nws(h)); D["buoy"] = part("buoy", lambda: buoy(h, snow))
         if h.get("coast") and (today.month >= 11 or (today.month, today.day) <= (4, 12)):   # tested Nov 1 - Apr 12 only
             D["coast"] = part("coast buoys", lambda: coast(h, snow))
         D["score"] = score(h, today, D["fc"], snow); D["snow"] = snow[-45:]
-        D["season"] = {"powder": sum((r.get("new") or 0) >= h["powder_in"] for r in snow if r["d"][5:] >= "11" or r["d"][5:] < "05")}
+        D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]}
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         blob = json.dumps(D, separators=(",", ":")).replace("<", "\\u003c")
         page = tpl.replace("__HILL__", h["name"]).replace("/*DATA*/null", blob)

@@ -1,7 +1,8 @@
 """Does a wave-height "pop" at a Pacific buoy predict a powder day at Bogus Basin?
 
 Rules fixed before results were looked at:
-  Powder day  SNOTEL 978 daily depth gain >= 6 in, backed by >= 0.2 in of water
+  Powder day  6 in or more in any 24 hours ending that day at SNOTEL 978 (rule in snow24.py)
+              First run on midnight-to-midnight totals; switched to any-24-hours afterwards, at the owner's request
   Season      Nov 1 - Apr 15, winters 1999-00 to 2025-26
   Pop         daily peak wave height >= T ft after a daily peak <= R x T in the prior 4 days,
               at least 4 days since the last pop
@@ -11,9 +12,11 @@ Rules fixed before results were looked at:
   Search      every buoy/T/R/lag picked on winters to 2014-15, then checked on 2015-16 onward
 p-values shuffle whole winters, so storm clustering inside a winter is kept.
 """
-import json, multiprocessing as mp, pathlib
+import json, multiprocessing as mp, pathlib, sys
 import numpy as np, pandas as pd
 
+sys.path.insert(0, str(pathlib.Path(__file__).parent.parent))
+import snow24
 D = pathlib.Path(__file__).parent / "data"
 BUOYS = {"51101": "NW Hawaii 2", "51001": "NW Hawaii 1", "51000": "N Hawaii", "46006": "SE Papa",
          "46059": "W California", "46005": "W Washington", "46002": "W Oregon",
@@ -41,14 +44,20 @@ def buoy(b):
     n = h.resample("D").count(); d = h.resample("D").max() * 3.28084
     return d.where(n >= 6)
 
+def hourly():
+    """Hourly 24-hour gains for every winter."""
+    g = {}
+    for y in SEASONS: g.update(snow24.gains(json.loads((D / f"hourly_{y}.json").read_text())[0]["data"]))
+    return g
+
 def snow():
     d = json.load(open(D / "snotel_978.json"))[0]["data"]
     s = pd.DataFrame({e["stationElement"]["elementCode"]:
                       pd.Series({v["date"]: v.get("value") for v in e["values"]}) for e in d}).astype(float)
     s.index = pd.to_datetime(s.index); s = s.sort_index().asfreq("D")
     x = s.diff()   # a daily value dated D covers day D (matches model precip at r=0.76; one day off gives 0.04)
-    water = x[["WTEQ", "PREC"]].max(axis=1)
-    return pd.DataFrame({"new": x.SNWD.where((water >= .2) | (x.SNWD <= 0), 0).where(x.SNWD.notna()), "swe": x.WTEQ})
+    n = pd.Series(snow24.by_day(hourly())); n.index = pd.to_datetime(n.index)
+    return pd.DataFrame({"new": n.reindex(x.index), "swe": x.WTEQ})
 
 def pops(h, T, R):
     prior = h.shift(1).rolling(4, min_periods=2).min()
