@@ -50,16 +50,29 @@ def snowfall(h, mm, c):
 
 def logistic(w, x): return 1 / (1 + math.exp(-(w[0] + sum(a * b for a, b in zip(w[1:], x)))))
 
+def upper_temp(h):
+    """{hour: temperature near 10,000 ft (700 mb), C}, averaged over the GFS runs, the same model the rule was tested on. {} if it doesn't answer."""
+    try:
+        r = get(f"https://ensemble-api.open-meteo.com/v1/ensemble?latitude={h['lat']}&longitude={h['lon']}&elevation={h['elev_m']}"
+                f"&hourly=temperature_700hPa&models=gfs05&forecast_days=16&timezone={h['tz']}")["hourly"]
+    except RuntimeError as e: print("upper temperature:", e, file=sys.stderr); return {}
+    out = {}
+    for i, t in enumerate(r["time"]):
+        v = [r[k][i] for k in r if k.startswith("temperature") and r[k][i] is not None]
+        if v: out[t] = st.mean(v)
+    return out
+
 def forecast(h, today):
-    """Odds come from the rule tested in backtest/odds.py: average water across the models, scaled to the station -> chance of 3, 6, 12 in.
+    """Odds come from rules tested in backtest/: average water across the models, scaled to the station, plus temperature aloft -> chance of 3, 6, 12 in.
+    Days 0-9 for 3 and 6 in use water and temperature (temp_rule.py). The rest, or everything if the temperature is missing, uses water alone (odds.py).
     "raw" is the plain share of model runs that get there, kept for grading only."""
-    days = [(today + dt.timedelta(n)).isoformat() for n in range(16)]; per, water = {}, {}; wet = h["wet"]; W = h["odds"]
+    days = [(today + dt.timedelta(n)).isoformat() for n in range(16)]; per, water, liquid = {}, {}, {}; wet = h["wet"]; W = h["odds"]
     for m in MODELS:
         try:
             H = get(f"https://ensemble-api.open-meteo.com/v1/ensemble?latitude={h['lat']}&longitude={h['lon']}&elevation={h['elev_m']}"
                     f"&hourly=precipitation,temperature_2m&models={m}&forecast_days=16&timezone={h['tz']}")["hourly"]
         except RuntimeError as e: print("forecast:", e, file=sys.stderr); continue
-        mem = []; idx = {}; wsum, wn = [0.0] * len(H["time"]), [0] * len(H["time"])
+        mem = []; idx = {}; wsum, wall, wn = [0.0] * len(H["time"]), [0.0] * len(H["time"]), [0] * len(H["time"])
         for i, hr in enumerate(H["time"]): idx.setdefault(hr[:10], []).append(i)
         for k in H:
             if not k.startswith("precipitation"): continue
@@ -67,7 +80,7 @@ def forecast(h, today):
             for i, (hr, p) in enumerate(zip(H["time"], H[k])):
                 miss = p is None or not t or t[i] is None; s = 0 if miss else snowfall(h, p * wet[m], t[i]); cum.append(cum[-1] + s)
                 if not miss:
-                    d = hr[:10]; tot[d] = tot.get(d, 0) + s; n[d] = n.get(d, 0) + 1; wsum[i] += p * wet[m] / 25.4 * frozen(t[i]); wn[i] += 1
+                    d = hr[:10]; tot[d] = tot.get(d, 0) + s; n[d] = n.get(d, 0) + 1; wsum[i] += p * wet[m] / 25.4 * frozen(t[i]); wall[i] += p * wet[m] / 25.4; wn[i] += 1
             good = [d in idx and n.get(d, 0) >= 20 for d in days]
             def peak(d):                               # most in any 24 hours ending that day
                 return max(cum[e] - cum[max(0, e - 24)] for e in range(idx[d][0] + 1, idx[d][-1] + 2))
@@ -75,22 +88,37 @@ def forecast(h, today):
         if mem:
             per[m] = mem
             for i, hr in enumerate(H["time"]):
-                if wn[i]: water.setdefault(hr, []).append(wsum[i] / wn[i])
+                if wn[i]: water.setdefault(hr, []).append(wsum[i] / wn[i]); liquid.setdefault(hr, []).append(wall[i] / wn[i])
     if not per: return None
     first = dt.datetime.fromisoformat(days[0]); cum = [0.0]
-    for i in range(384): v = water.get((first + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M")); cum.append(cum[-1] + (st.mean(v) if v else 0))
+    hrs = [(first + dt.timedelta(hours=i)).strftime("%Y-%m-%dT%H:%M") for i in range(384)]; T7 = upper_temp(h); air = [T7.get(x) for x in hrs]
+    for x in hrs: v = water.get(x); cum.append(cum[-1] + (st.mean(v) if v else 0))
+    liq = [st.mean(liquid[x]) if x in liquid else 0 for x in hrs]; W7 = W["temp"]
+    def aloft(a, b):                                   # sqrt of the water in hours a..b-1 and the temperature while it falls, as the rule wants them
+        if any(x is None for x in air[a:b]): return None
+        q = [x + .002 / 6 for x in liq[a:b]]; t = (sum(x * y for x, y in zip(q, air[a:b])) / sum(q) + 8) / 5
+        return math.sqrt(sum(liq[a:b])), min(W7["range"][1], max(W7["range"][0], t))
     out = []
     for i, d in enumerate(days):
         v, w = ({m: [x[f][i] for x in mem if x[f][i] is not None] for m, mem in per.items()} for f in ("day", "max")); v = {m: x for m, x in v.items() if x}
         if not v: continue
         x = math.sqrt(max(cum[e] - cum[max(0, e - 24)] for e in (24 * i + 6, 24 * i + 12, 24 * i + 18, 24 * i + 24))); k = min(i, 14) / 10
         allv = sorted(x for y in v.values() for x in y)
-        out.append({"d": d, "p": {str(L): round(min(W["cap"][str(L)][min(i, 14)], logistic(W["day"][str(L)], (x, k, x * k))), 3) for L in LEVELS},
+        p = {str(L): round(min(W["cap"][str(L)][min(i, 14)], logistic(W["day"][str(L)], (x, k, x * k))), 3) for L in LEVELS}; before = dict(p)
+        z = i <= 9 and aloft(*max(((max(0, e - 24), e) for e in (24 * i + 6, 24 * i + 12, 24 * i + 18, 24 * i + 24)), key=lambda w: sum(liq[w[0]:w[1]])))
+        if z:
+            q, t = z
+            for L in ("3", "6"): p[L] = round(min(W7["cap"][L][i], logistic(W7["day"][L], (q, k, q * k, t, t * t, q * t, q * t * t))), 3)
+            p["12"] = min(p["12"], p["6"])
+        out.append({"d": d, "p": p, "before": before,
                     "raw": {str(L): round(st.mean(sum(a >= L for a in q) / len(q) for q in w.values() if q), 3) for L in LEVELS},
                     "mean": round(st.mean(st.mean(q) for q in v.values()), 1) + 0.0,
                     "lo": round(allv[int(.1 * len(allv))], 1) + 0.0, "hi": round(allv[int(.9 * len(allv))], 1) + 0.0,
                     "models": {MODELS[m]: round(st.mean(q), 1) + 0.0 for m, q in v.items()}})
     spans = [{"from": a, "to": b, "p": round(logistic(W["span"][j], (math.sqrt(cum[24 * b] - cum[24 * a]),)), 3), "normal": h["normal_spans"][j]} for j, (a, b) in enumerate(SPANS)]
+    for j, w in enumerate(W7["span"]):
+        z = aloft(24 * SPANS[j][0], 24 * SPANS[j][1])
+        if z: q, t = z; spans[j]["p"] = round(logistic(w, (q, t, t * t, q * t, q * t * t)), 3)
     def total(a, b):                                   # snow over days a..b-1: 1 run in 10 below, middle, 1 in 10 above
         q = sorted(sum(x["day"][a:b]) for mem in per.values() for x in mem if None not in x["day"][a:b])
         return [round(q[int(f * len(q))], 1) + 0.0 for f in (.1, .5, .9)] if q else None

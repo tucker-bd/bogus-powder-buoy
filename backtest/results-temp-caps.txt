@@ -1,0 +1,8 @@
+3 in, days 0-0: 150 boldest calls (three hills) said 94%, happened 93% -> cap
+3 in, days 1-3: 150 boldest calls (three hills) said 97%, happened 97% -> cap
+3 in, days 4-6: 150 boldest calls (three hills) said 93%, happened 89% -> cap
+3 in, days 7-9: 150 boldest calls (three hills) said 82%, happened 73% -> cap
+6 in, days 0-0: 150 boldest calls (three hills) said 73%, happened 72% -> cap
+6 in, days 1-3: 150 boldest calls (three hills) said 86%, happened 75% -> cap
+6 in, days 4-6: 150 boldest calls (three hills) said 75%, happened 61% -> cap
+6 in, days 7-9: 150 boldest calls (three hills) said 57%, happened 39% -> cap

@@ -1,0 +1,17 @@
+Brundage temperatures seen [-16.9, -1.1] C
+  box days 0-2: extra error cut from temperature +4.2% (95% -0.6% to +10.2%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  646  0.05      0.05
+    (0.2, 0.4]  127  0.28      0.29
+    (0.4, 0.6]   73  0.48      0.47
+    (0.6, 0.8]   75  0.68      0.71
+    (0.8, 1.0]   56  0.89      0.84
+  box days 3-9: extra error cut from temperature +8.4% (95% +3.3% to +14.1%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  305  0.11      0.14
+    (0.2, 0.4]  216  0.29      0.24
+    (0.4, 0.6]  161  0.50      0.47
+    (0.6, 0.8]  143  0.69      0.71
+    (0.8, 1.0]  153  0.90      0.89

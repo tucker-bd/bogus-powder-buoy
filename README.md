@@ -10,6 +10,19 @@ Open `index.html`, `brundage.html` or `sunvalley.html` in any browser. Each page
 ## How the odds are made
 Four weather models (GFS, ECMWF, ECMWF's AI model AIFS, GEM), each run many times. Their average water is scaled to the snow station using past winters, then a rule turns it into the chance of 3, 6 or 12 inches in 24 hours. The rule comes from NOAA's GEFS forecasts over six winters (2020-21 to 2025-26) and was graded on winters it hadn't seen (`backtest/odds.py`).
 
+**Temperature (added December 22, 2026).** For 3 and 6 inches on days 0 to 9, and the first two summary boxes, the rule also uses the temperature near 10,000 feet (700 mb) while the snow falls (`backtest/temp_rule.py`). Four ideas were tested on every day of the six winters, with the pass mark set beforehand (`backtest/better.py`, `results-better.txt`). Extra error cut for 6 inches, days 0 to 9:
+
+| Idea | Three hills | Bogus | Brundage | Sun Valley | Used? |
+|---|---|---|---|---|---|
+| Temperature | +4.9% (2.6 to 7.2) | +8.2% | +3.8% | +1.5% | Yes |
+| Wind direction aloft | +0.3% (-1.2 to 1.5) | +2.1% | -1.1% | -0.1% | No |
+| Three times as many storms | +0.1% (0.0 to 0.1) | +0.1% | +0.1% | 0.0% | Not on its own |
+| Agreement between runs | 0.0% (-0.1 to 0.2) | -0.1% | +0.1% | +0.2% | No |
+
+12-inch odds and days 10 to 15 still use water alone. If the temperature feed is missing, everything falls back to water alone.
+
+Before temperature was added, the water-only rule did this:
+
 How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfect):
 
 | Days ahead | Bogus | Brundage | Sun Valley |
@@ -20,7 +33,7 @@ How much it beats "normal for winter" for 6 inches (0 = no better, 100% = perfec
 | 10-12 | 2% (within noise) | 4% | 5% |
 | 13-14 | none | none | none (within noise) |
 
-- Past day 3 the odds stop at what the boldest test calls actually delivered. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
+- Odds for days 0 to 9 stop at what the 150 boldest test calls at that range delivered (72 to 75% through day 3, 61% days 4 to 6, 39% days 7 to 9 for 6 inches), and days 10 to 15 at 30%. That fix was chosen after seeing the same winters, so it's cautious, not separately tested.
 - The rule was tested on GEFS alone. Feeding it all four models should help, because the blend matched the station better this fall, but that combination has no winter-long test yet. `log/` keeps both the tested odds and the plain share of model runs so they can be compared.
 - 12-inch odds rest on very few storms, above all at Sun Valley. Treat them as rough.
 - AIFS was added because it improved the blend at every range tested out to 8 days, October 1 to December 20, 2026 (`backtest/results-models.txt`). Its own record is short: one fall, plus one full winter for scaling.
@@ -84,5 +97,5 @@ Full output is in `backtest/results*.txt`; Brundage files end in `-370` and Sun 
 ## Adding another hill
 1. Find the nearest SNOTEL station at a similar elevation, and check how far back its hourly depth goes.
 2. Add the station number where `backtest.py`, `calibrate.py` and `nearterm.py` list 978, 370 and 537.
-3. Run the tests: `cd backtest && pip install numpy pandas && export STATION=<number> && python3 fetch.py && ./get.sh`, then `normals.py`, `calibrate.py`, `backtest.py`, `nearterm.py`, `gated.py` (after `nearterm.py`) and `longrange.py`. For the odds, add the hill's coordinates to `fetch_gefs.py` and `fetch_runs.py`, refetch, then run `odds.py` for each station and `odds.py join`.
+3. Run the tests: `cd backtest && pip install numpy pandas && export STATION=<number> && python3 fetch.py && ./get.sh`, then `normals.py`, `calibrate.py`, `backtest.py`, `nearterm.py`, `gated.py` (after `nearterm.py`) and `longrange.py`. For the odds, add the hill's coordinates to `fetch_gefs.py`, `fetch_gefs_daily.py` and `fetch_runs.py`, refetch, then run `odds.py` and `temp_rule.py` for each station, each followed by its `join`.
 4. Add an entry to `hills.json` with that hill's own results. It builds to `<slug>.html` and joins the buttons at the top.

@@ -12,7 +12,7 @@ def keep(h, today, D, snow):
     f = LOG / f"{h['slug']}-full.json"; log = load(f); t = today.isoformat(); s = D.get("spread") or {}; c = D.get("coast")
     if t not in log:
         log[t] = {"at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "days": {x["d"]: [*x["p"].values(), *x["raw"].values()] for x in D["fc"]["days"]},
-                  "models": D["fc"]["used"], "range3": s.get("range3"), "nws3": s.get("nws3"), "hrrr1": (s.get("tomorrow") or {}).get("hrrr"),
+                  "water_only_6in": {x["d"]: x["before"]["6"] for x in D["fc"]["days"]}, "models": D["fc"]["used"], "range3": s.get("range3"), "nws3": s.get("nws3"), "hrrr1": (s.get("tomorrow") or {}).get("hrrr"),
                   "coast": [c["rows"][-1]["p"]["6"], (c.get("trial") or {}).get("p")] if c else None}
         dump(f, log)
     f = LOG / f"{h['slug']}-obs.json"; obs = load(f); obs.update({r["d"]: r["new"] for r in snow if r.get("new") is not None}); dump(f, obs)
