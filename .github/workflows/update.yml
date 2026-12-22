@@ -1,0 +1,27 @@
+name: Update the page
+on:
+  schedule:
+    - cron: "20 1,13,19 * * *"   # about 6 am, noon and 6 pm in Boise
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 update.py
+      - run: |
+          git config user.name "powder-page"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || git commit -m "Update forecast") && git push
+      - run: mkdir _site && cp *.html _site/ && rm _site/template.html
+      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/deploy-pages@v4
+        id: deploy

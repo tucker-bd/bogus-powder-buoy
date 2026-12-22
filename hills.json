@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "bogus", "name": "Bogus Basin", "place": "Boise, Idaho",
+    "lat": 43.764, "lon": -116.098, "elev_m": 1942, "tz": "America/Boise",
+    "snotel": "978:ID:SNTL", "snotel_ft": 6370, "powder_in": 6,
+    "wet_default": {"gfs05": 1.49, "ecmwf_ifs025": 1.14, "gem_global": 1.01},
+    "fluff": [[15, 7.6], [20, 7.5], [25, 6.5], [28, 6.3], [31, 5.8], [99, 5.0]],
+    "coast": "coast_bogus.json",
+    "normal_day_chance": 0.048,
+    "buoy": {
+      "id": "51101", "where": "186 nautical miles northwest of Kauai", "pop_ft": 15, "drop": 0.5,
+      "windows": [
+        {"from": 12, "to": 14, "pops": 40, "hits": 7, "luck": 0.12, "note": "the Powder Buoy's own timing"},
+        {"from": 10, "to": 16, "pops": 40, "hits": 17, "luck": 0.25, "note": "a wider window"}
+      ]
+    }
+  }
+]
