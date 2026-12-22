@@ -26,6 +26,18 @@ def keep(h, today, D, snow):
         dump(f, log)
     f = LOG / f"{h['slug']}-obs.json"; obs = load(f); obs.update({r["d"]: r["new"] for r in snow if r.get("new") is not None}); dump(f, obs)
 
+TRUST = (.1, .25, .4, .55)      # where the "Can you trust the odds?" groups split
+
+def trust(slug):
+    """This winter's said vs happened for 6 in, 1 to 7 days ahead: [[count, said, happened], ...]. None until 30 days and 5 powder days are graded.
+    Counts only forecasts saved with a rule code, so none from before the current method."""
+    log, obs = load(LOG / f"{slug}-full.json"), load(LOG / f"{slug}-obs.json"); date = dt.date.fromisoformat
+    q = [(v[1], obs[d] >= 6, d) for i, r in log.items() if r.get("rule") for d, v in r["days"].items() if d in obs and 1 <= (date(d) - date(i)).days <= 7]
+    if len({d for *_, d in q}) < 30 or len({d for _, y, d in q if y}) < 5: return None
+    G = [[] for _ in range(len(TRUST) + 1)]
+    for p, y, _ in q: G[sum(p >= t for t in TRUST)].append((p, y))
+    return [[len(g), round(st.mean(p for p, _ in g), 4), round(st.mean(y for _, y in g), 4)] if g else [0, None, None] for g in G]
+
 def brier(q): return round(st.mean((p - y) ** 2 for p, y in q), 4) if q else None
 
 def grade(slug):

@@ -278,7 +278,7 @@ def main():
             D["coast"] = part("coast buoys", lambda: coast(h, snow, temp))
         hi = part("HRRR", lambda: hrrr(h, today)); D["spread"] = spread(D["fc"], D["nws"], hi, today)
         D["was"] = verify.yesterday(h, today, D["fc"])
-        D["score"] = score(h, today, D["fc"], snow); verify.keep(h, today, D, snow); D["grade"] = part("grades", lambda: verify.grade(h["slug"])); D["snow"] = snow[-45:]
+        D["score"] = score(h, today, D["fc"], snow); verify.keep(h, today, D, snow); D["grade"] = part("grades", lambda: verify.grade(h["slug"])); D["trust"] = part("grades", lambda: verify.trust(h["slug"])); D["snow"] = snow[-45:]
         D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]} if not old else old
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]

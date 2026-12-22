@@ -56,6 +56,9 @@ Adding wind, pressure trend and station temperature to the Oregon/Washington rul
 ## Grading
 `verify.py` grades the frozen forecasts in `log/` against the station and writes `log/scores.md`. Full records start December 21, 2026; earlier forecasts can't be recovered. To measure how much lower the settling station reads than the resort, add `stakes/<hill>.csv` with lines like `2026-12-26,7`.
 
+## Can you trust the odds?
+The scorecard's table and reliability chart compare what the 6-inch odds said with how often it happened, 1 to 7 days ahead (`backtest/trust.py`). Past winters are graded with a rule fit on the other five. They used NOAA's model alone, and the limits on the boldest odds came from the same winters, so the top row is a little flattering. This winter's results join automatically after 30 graded days and 5 powder days (`trust` in `verify.py`).
+
 ## How snow is counted
 `snow24.py` takes the most new snow in any 24 hours from hourly USDA station readings, credited to the day the 24 hours end. One-hour spikes and readings too fluffy to be snow (over 20 inches per inch of water) are thrown out. Depth sensors drop out most in heavy snow, so gaps up to 24 hours are bridged using USDA's checked daily depths. At Brundage, skipping them hid the snowiest days.
 
