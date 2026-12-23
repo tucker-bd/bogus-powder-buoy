@@ -148,10 +148,11 @@ def noaa_parse(texts, today):
         if (today - day).days > 3: continue
         if kind == "FXUS06" and not out["rows"]:
             when, idaho = re.findall(r"DAY OUTLOOK FOR ([A-Z].*)", t), re.findall(r"IDAHO\s+([ANB])\s+([ANB])\b", t)
+            sure = re.findall(r"CONFIDENCE\s+FOR\s+THE\s+\S+\s+DAY\s+PERIOD:[^,]*,\s*([1-5])\s+(?:out|on\s+a\s+scale)", t)      # the forecaster's own 1 to 5, for the whole country
             if len(when) == len(idaho) == 2:
-                for w, (temp, wet) in zip(when, idaho):
+                for w, (temp, wet), c in zip(when, idaho, sure if len(sure) == 2 else (None, None)):
                     a, b = noaa_dates(w)
-                    if b >= today: out["rows"].append({"from": a.isoformat(), "to": b.isoformat(), "temp": temp, "wet": wet})
+                    if b >= today: out["rows"].append({"from": a.isoformat(), "to": b.isoformat(), "temp": temp, "wet": wet, "sure": int(c) if c else None})
         if kind == "FXUS21" and out["risk"] is None:
             m = re.search(r"HAZARDS\s*\n(.*?)DETAILED", t, re.S)
             if not m: continue

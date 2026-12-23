@@ -26,7 +26,7 @@ button[aria-pressed=true]{background:#fff;color:#0b4c5b}:focus-visible{outline:3
 .ridge{position:absolute;left:0;right:0;bottom:0;width:100%;height:75%;fill:var(--far)}
 #tip{min-height:48px;margin:12px 0 0;color:var(--on)}
 .badge{display:inline-block;padding:4px 12px;border-radius:14px;font-weight:600;background:var(--mut);color:var(--bg);margin:0 0 10px}.badge.hot{background:var(--pop)}
-#sure td:nth-child(-n+2){white-space:nowrap}
+#sure td:nth-child(-n+2),#nt td,#nt th{white-space:nowrap}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}.big{font-size:56px}.mut{color:var(--mut)}.three .big+div{font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,4vw,56px);align-items:start}
 .tint{background:var(--tint)}dl{margin:0}dt{font-weight:600;margin-top:12px}dd{margin:0}
@@ -108,9 +108,10 @@ const ro=new ResizeObserver(wv);ro.observe($('waves'));
 $('pops').innerHTML=B.pops.length?`<table><tr><th>Pop</th><th>Waves</th><th>Watch</th><th>Most snow in 24 hours</th></tr>${B.pops.slice().reverse().map(p=>`<tr><td>${md(p.d)}</td><td>${p.ft} ft</td><td>${md(p.from)} to ${md(p.to)}</td><td>${p.best==null?'Waiting':p.best+' in'+(p.done?'':' so far')}</td></tr>`).join('')}</table>`:'<p>No pops in the last 45 days.</p>'}
 else{$('bh').textContent='Hawaii long shot';$('bp').textContent='The buoy didn’t answer on the last update.'}
  const NO=D.noaa;if(NO){$('noaa').hidden=false;const W={A:'Wetter',N:'Near normal',B:'Drier'},K={A:'Warmer',N:'Near normal',B:'Colder'};
-if(NO.rows.length)$('nt').innerHTML='<tr><th>When</th><th>Rain and snow</th><th>Temperature</th></tr>'+NO.rows.map(r=>`<tr><td>${md(r.from)} to ${md(r.to)}</td><td>${W[r.wet]}</td><td>${K[r.temp]}</td></tr>`).join('');
+const cf=NO.rows.some(r=>r.sure);
+if(NO.rows.length)$('nt').innerHTML='<tr><th>When</th><th>Rain, snow</th><th>Temp</th>'+(cf?'<th>How sure</th>':'')+'</tr>'+NO.rows.map(r=>`<tr><td>${md(r.from)} to ${md(r.to)}</td><td>${W[r.wet]}</td><td>${K[r.temp]}</td>${cf?`<td>${r.sure?r.sure+' of 5':''}</td>`:''}</tr>`).join('');
 const w=NO.rows.some(r=>r.wet=='A'&&r.temp=='A')?'Warm and wet can mean rain or heavy snow lower on the mountain.':'';
-$('nr').innerHTML=(NO.risk?`<b>${NO.risk.level} risk of heavy snow in the region</b> (${{High:'over 60%',Moderate:'40 to 60%',Slight:'20 to 40%'}[NO.risk.level]}). NOAA’s words: “${esc(NO.risk.text)}” `:'')+w}
+$('nr').innerHTML=(NO.risk?`<b>${NO.risk.level} risk of heavy snow in the region</b> (${{High:'over 60%',Moderate:'40 to 60%',Slight:'20 to 40%'}[NO.risk.level]}). NOAA’s words: “${esc(NO.risk.text)}” `:'')+w+(cf?' “How sure” is the NOAA forecaster’s own rating for the whole country, not just Idaho.':'')}
 const C=D.coast,NM={46005:'Far off Washington',46002:'Far off Oregon',46089:'Off Tillamook',46050:'Off Newport',46029:'Columbia River mouth'};
 if(C){$('coast').hidden=false;const R=C.rows,z=R[R.length-1],q=z.p[6],n=C.normal[6];
 $('ch').textContent='Oregon and Washington buoys: '+(q>=C.high[0]?'stormy offshore':q>n*1.2?'more active than usual':q<=C.low[0]?'quiet':'about normal');
