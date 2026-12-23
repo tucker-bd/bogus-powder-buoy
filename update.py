@@ -1,6 +1,6 @@
 """Fetch forecasts, buoy and snow station data for each hill in hills.json and write one self-contained page per hill.
 Standard library only. Run: python3 update.py"""
-import datetime as dt, functools, json, math, pathlib, statistics as st, sys, urllib.request, time
+import datetime as dt, functools, json, math, pathlib, re, statistics as st, sys, urllib.request, time
 from zoneinfo import ZoneInfo
 import snow24, verify
 
@@ -135,6 +135,44 @@ def hrrr(h, today):
             f"&hourly=precipitation,temperature_2m&models=ncep_hrrr_conus&forecast_days=3&timezone={h['tz']}")["hourly"]
     d = (today + dt.timedelta(1)).isoformat(); q = [(p, t) for hr, p, t in zip(r["time"], r["precipitation"], r["temperature_2m"]) if hr[:10] == d and None not in (p, t)]
     return round(sum(snowfall(h, p, t) for p, t in q), 1) if len(q) >= 23 else None
+
+def noaa_dates(s):
+    """'DEC 28, 2026 - JAN 01, 2027' or 'DEC 27 - 31 2026' -> two dates."""
+    m = re.match(r"([A-Z]{3})[A-Z]* (\d+)(?:, (\d{4}))? - (?:([A-Z]{3})[A-Z]* )?(\d+),? (\d{4})", s.strip()); y = int(m[6]); d = lambda mon, day, yr: dt.datetime.strptime(f"{mon} {day} {yr}", "%b %d %Y").date()
+    b = d(m[4] or m[1], m[5], y); a = d(m[1], m[2], m[3] or y); return (a if a <= b else a.replace(year=y - 1)), b
+
+def noaa_parse(texts, today):
+    """texts: newest first, (kind, issued date, text). Idaho's line in the 6-10 and 8-14 day outlooks, and the strongest heavy-snow risk naming Idaho's part of the West. Old ones are dropped."""
+    out = {"rows": [], "risk": None}
+    for kind, day, t in texts:
+        if (today - day).days > 3: continue
+        if kind == "FXUS06" and not out["rows"]:
+            when, idaho = re.findall(r"DAY OUTLOOK FOR ([A-Z].*)", t), re.findall(r"IDAHO\s+([ANB])\s+([ANB])\b", t)
+            if len(when) == len(idaho) == 2:
+                for w, (temp, wet) in zip(when, idaho):
+                    a, b = noaa_dates(w)
+                    if b >= today: out["rows"].append({"from": a.isoformat(), "to": b.isoformat(), "temp": temp, "wet": wet})
+        if kind == "FXUS21" and out["risk"] is None:
+            m = re.search(r"HAZARDS\s*\n(.*?)DETAILED", t, re.S)
+            if not m: continue
+            L = [re.sub(r"\s+", " ", x).strip() for x in re.split(r"\n\s*\n", m[1])]; out["risk"] = ""
+            west = lambda x: re.search(r"Idaho|Intermountain|Interior West|Rockies", re.sub(r"(?:Southern|Central|Southern and Central|Central and Southern) Rockies", "", x) if "Northern" not in x else x)
+            for lev in ("High", "Moderate", "Slight"):
+                q = [x for x in L if x.startswith(lev + " risk") and re.search(r"\bsnow\b", x) and west(x)]
+                if q: out["risk"] = {"level": lev, "text": re.sub(r"(?:, (?:Sun|Mon|Tue|Wed|Thu|Fri|Sat)(?:-(?:Sun|Mon|Tue|Wed|Thu|Fri|Sat))?)+(?=, )", "", q[0])}; break
+    return {**out, "risk": out["risk"] or None} if out["rows"] or out["risk"] else None
+
+@functools.lru_cache(None)      # one outlook for all the hills
+def noaa(today):
+    """NOAA's Climate Prediction Center outlooks for Idaho, from the Weather Service's text feed. Shown beside the odds, never mixed in."""
+    L = sorted((x for x in get("https://api.weather.gov/products/types/PMD")["@graph"] if x["wmoCollectiveId"] in ("FXUS06", "FXUS21")), key=lambda x: x["issuanceTime"], reverse=True); o = {"rows": [], "risk": None}; T = []
+    for kind in ("FXUS06", "FXUS21"):
+        for x in [x for x in L if x["wmoCollectiveId"] == kind][:4]:       # other bulletins share the code, so look past a few
+            T.append((kind, dt.date.fromisoformat(x["issuanceTime"][:10]), get("https://api.weather.gov/products/" + x["id"])["productText"]))
+            if re.search(r"IDAHO\s+[ANB]" if kind == "FXUS06" else r"HAZARDS\s*\n", T[-1][2]): break
+    o = noaa_parse(T, today)
+    if o: verify.keep_noaa(today, o)
+    return o
 
 def spread(fc, nw, hi, today):
     """Does the Weather Service land inside the range of our model runs? Compares tomorrow and the two days after."""
@@ -274,6 +312,7 @@ def main():
         D["fc"] = part("forecast models", lambda: forecast(h, today))
         if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); continue
         D["nws"] = part("National Weather Service", lambda: nws(h)); D["buoy"] = part("buoy", lambda: buoy(h, snow))
+        D["noaa"] = part("NOAA outlook", lambda: noaa(today))
         if h.get("coast") and (today.month >= 11 or (today.month, today.day) <= (4, 12)):   # tested Nov 1 - Apr 12 only
             D["coast"] = part("coast buoys", lambda: coast(h, snow, temp))
         hi = part("HRRR", lambda: hrrr(h, today)); D["spread"] = spread(D["fc"], D["nws"], hi, today)
