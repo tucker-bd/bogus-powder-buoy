@@ -1,5 +1,6 @@
 {
 "2026-12-22":{"rows":[{"from":"2026-12-28","to":"2027-01-01","temp":"A","wet":"A"},{"from":"2026-12-30","to":"2027-01-05","temp":"A","wet":"A"}],"risk":{"level":"Moderate","text":"Moderate risk of high-elevation heavy snow for many parts of the Rockies and Intermountain West, Dec 30-Jan 2."}},
 "2026-12-23":{"rows":[{"from":"2026-12-28","to":"2027-01-01","temp":"A","wet":"A","sure":4},{"from":"2026-12-30","to":"2027-01-05","temp":"A","wet":"A","sure":3}],"risk":{"level":"Moderate","text":"Moderate risk of high-elevation heavy snow for many parts of the Rockies and Intermountain West, Dec 30-Jan 2."}},
-"2026-12-24":{"rows":[{"from":"2026-12-29","to":"2027-01-02","temp":"A","wet":"A","sure":4},{"from":"2026-12-31","to":"2027-01-06","temp":"A","wet":"A","sure":3}],"risk":{"level":"Moderate","text":"Moderate risk of high-elevation heavy snow for many parts of the Rockies and Intermountain West, Dec 31-Jan 3."}}
+"2026-12-24":{"rows":[{"from":"2026-12-29","to":"2027-01-02","temp":"A","wet":"A","sure":4},{"from":"2026-12-31","to":"2027-01-06","temp":"A","wet":"A","sure":3}],"risk":{"level":"Moderate","text":"Moderate risk of high-elevation heavy snow for many parts of the Rockies and Intermountain West, Dec 31-Jan 3."}},
+"2026-12-25":{"rows":[{"from":"2026-12-30","to":"2027-01-03","temp":"A","wet":"A","sure":4},{"from":"2027-01-01","to":"2027-01-07","temp":"A","wet":"A","sure":3}],"risk":{"level":"Moderate","text":"Moderate risk of high-elevation heavy snow for many parts of the Rockies and Intermountain West, Jan 1-4."}}
 }
