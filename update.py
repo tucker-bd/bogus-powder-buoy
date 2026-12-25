@@ -323,7 +323,7 @@ def main():
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]
         blob = json.dumps(D, separators=(",", ":")).replace("<", "\\u003c")
-        page = tpl.replace("__HILL__", h["name"]).replace("__SHORT__", h["short"]).replace("__SNOWIEST__", h["snowiest"]).replace("__WINTERS__", str(h["winters"])).replace("__FEET__", f"{h['snotel_ft']:,}").replace("__STATION__", h["station"].split(" station")[0]).replace("/*DATA*/null", blob)
+        page = tpl.replace("__HILL__", h["name"]).replace("__SHORT__", h["short"]).replace("__SNOWIEST__", h["snowiest"]).replace("__REPORT__", h["report"]).replace("__WINTERS__", str(h["winters"])).replace("__FEET__", f"{h['snotel_ft']:,}").replace("__STATION__", h["station"].split(" station")[0]).replace("/*DATA*/null", blob)
         (ROOT / page_of(i, h)).write_text(page); ok = True; print(h["slug"], "ok", "missing:", D["missing"] or "none")
     sys.exit(0 if ok else 1)
 

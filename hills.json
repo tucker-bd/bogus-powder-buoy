@@ -2,6 +2,7 @@
   {
     "slug": "bogus",
     "snowiest": "bogus-basin",
+    "report": "https://bogusbasin.org/your-mountain/conditions-webcams/",
     "name": "Bogus Basin",
     "place": "Boise, Idaho",
     "lat": 43.764,
@@ -99,6 +100,7 @@
   {
     "slug": "brundage",
     "snowiest": "brundage",
+    "report": "https://brundage.com/winter/",
     "name": "Brundage Mountain",
     "place": "McCall, Idaho",
     "lat": 45.005,
@@ -196,6 +198,7 @@
   {
     "slug": "sunvalley",
     "snowiest": "sun-valley",
+    "report": "https://www.sunvalley.com/the-mountain/mountain-report",
     "name": "Sun Valley",
     "place": "Ketchum, Idaho",
     "lat": 43.66,
