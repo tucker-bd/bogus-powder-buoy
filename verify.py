@@ -22,6 +22,14 @@ def keep_noaa(today, o):
     f = LOG / "noaa-outlook.json"; log = load(f)
     if today.isoformat() not in log: log[today.isoformat()] = o; dump(f, log)
 
+def versus(slug, r):
+    """Save the resort's report, then its first 24-hour number of each day beside the station's most in any 24 hours that day. For looking at, not for grading."""
+    f = LOG / f"{slug}-resort.json"; log = load(f)
+    if r and r["at"] not in log: log[r["at"]] = {k: v for k, v in r.items() if k != "at"}; dump(f, log)
+    obs = load(LOG / f"{slug}-obs.json"); first = {}
+    for at in sorted(log): first.setdefault(at[:10], log[at]["h24"])
+    return [{"d": d, "resort": v, "station": obs.get(d)} for d, v in sorted(first.items())][-7:]
+
 def keep(h, today, D, snow):
     f = LOG / f"{h['slug']}-full.json"; log = load(f); t = today.isoformat(); s = D.get("spread") or {}; c = D.get("coast")
     if t not in log:

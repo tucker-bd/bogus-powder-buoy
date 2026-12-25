@@ -62,6 +62,9 @@ The scorecard's table and reliability chart compare what the 6-inch odds said wi
 ## NOAA's long-range outlook
 The box under "Days 4 to 10" shows Idaho's line from the Climate Prediction Center's 6-10 and 8-14 day outlooks, and the strongest heavy-snow risk in its hazards outlook that names the Rockies, Intermountain West or Idaho, quoted as written. Both come from the Weather Service's text feed (`noaa` in `update.py`). It isn't part of the odds and hasn't been tested here. The first one each day is saved in `log/noaa-outlook.json` for grading later. Outlooks over 3 days old, or past their dates, are dropped.
 
+## Resort snow reports
+Each update reads the snow totals printed on the three resorts' public report pages (`report` in `hills.json`, `resort_parse` in `update.py`) and saves them in `log/<hill>-resort.json`. The page shows the latest one and up to a week beside the USDA station. The odds are still graded on the station, which is what they were built on. If a page changes its wording, or a number looks impossible, the page says the resort report is missing instead of guessing. Reports over a day old are dropped.
+
 ## Older winters and storm direction
 `backtest/fetch_reforecast.py` pulls NOAA's older forecasts (5 runs a day) for winters 2004-05 to 2019-20, and `older.py` grades them (`results-older.txt`), 6 inches, days 0 to 8:
 - Today's rule, which never saw those winters, beat guessing the average in all 16 (21% less error). Its average odds were close in the strong El Nino winters of 2009-10, 2015-16 and 2023-24. Bold calls ran high in the older winters (said 46%, happened 34%), possibly because of the fewer runs.

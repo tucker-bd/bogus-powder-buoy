@@ -1,6 +1,6 @@
 """Fetch forecasts, buoy and snow station data for each hill in hills.json and write one self-contained page per hill.
 Standard library only. Run: python3 update.py"""
-import datetime as dt, functools, json, math, pathlib, re, statistics as st, sys, urllib.request, time
+import datetime as dt, functools, html, json, math, pathlib, re, statistics as st, sys, urllib.request, time
 from zoneinfo import ZoneInfo
 import snow24, verify
 
@@ -175,6 +175,22 @@ def noaa(today):
     if o: verify.keep_noaa(today, o)
     return o
 
+N, Q = r"(\d+(?:\.\d+)?)", r"\s*[\"\u201d\u2033]"
+RESORT = {      # what each resort's page says, in the order it prints it
+    "bogus": (rf"Season Total (?P<season>{N}){Q}.*?Total Depth (?P<depth>{N}){Q}.*?24H (?P<h24>{N}){Q}.*?Last 7 Days (?P<d7>{N}){Q}.*?Last update: (?P<at>[A-Z][a-z]+ \d+)[a-z]*, (?P<clock>\d+:\d\d [AP]M)", "%B %d"),
+    "brundage": (rf"Last Updated (?P<at>\d+/\d+)/\d+ (?P<clock>\d+:\d\d ?[AP]M).*?Base \([\d,]+'\) 24 Hours: (?P<h24>{N}){Q}.*?1 Week: (?P<d7>{N}){Q} Lakeview \([\d,]+'\) 24 Hours: (?P<up24>{N}){Q}.*?Snow Depths Base: (?P<depth>{N}){Q}.*?Season Snowfall \(Base\): (?P<season>{N}){Q}", "%m/%d"),
+    "sunvalley": (rf"Last Updated: (?P<at>[A-Z][a-z]+ \d+), (?P<clock>\d+:\d\d [AP]M) MT Bald Mountain Dollar Mountain Snow Report Overnight {N}{Q} Base (?P<depth>{N}){Q} 24 hours (?P<h24>{N}){Q} Season (?P<season>{N}){Q} 7 days (?P<d7>{N}){Q}", "%b %d")}
+
+def resort_parse(slug, page, today):
+    """The resort's own snow report. Raises if the page's wording changed; None if the report is over a day old."""
+    x = re.sub(r"(?s)<(script|style)\b.*?</\1>", " ", page); x = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x))); pat, fmt = RESORT[slug]; m = re.search(pat, x)
+    if not m: raise ValueError("snow report wording changed")
+    at = dt.datetime.strptime(f"{m['at']} {today.year} {m['clock'].replace(' ', '')}", fmt + " %Y %I:%M%p")
+    if at.date() > today + dt.timedelta(1): at = at.replace(year=today.year - 1)       # a December report read in January
+    o = {k: float(v) for k, v in m.groupdict().items() if k not in ("at", "clock")}
+    if o["h24"] > 60 or o["h24"] > o["d7"] + 1 or o["depth"] > 300: raise ValueError(f"snow report looks wrong: {o}")
+    return {"at": at.isoformat(timespec="minutes"), **o} if (today - at.date()).days <= 1 else None
+
 def spread(fc, nw, hi, today):
     """Does the Weather Service land inside the range of our model runs? Compares tomorrow and the two days after."""
     k = [(today + dt.timedelta(n)).isoformat() for n in (1, 2, 3)]; r = fc["next3"]; n = round(sum(nw["snow"][d] for d in k), 1) if nw and all(d in nw["snow"] for d in k) else None
@@ -314,11 +330,13 @@ def main():
         if not D["fc"]: print(h["slug"], "no forecast, page left as it was", file=sys.stderr); continue
         D["nws"] = part("National Weather Service", lambda: nws(h)); D["buoy"] = part("buoy", lambda: buoy(h, snow))
         D["noaa"] = part("NOAA outlook", lambda: noaa(today))
+        D["resort"] = part("resort snow report", lambda: resort_parse(h["slug"], get(h["report"], raw=True), today))
         if h.get("coast") and (today.month >= 11 or (today.month, today.day) <= (4, 12)):   # tested Nov 1 - Apr 12 only
             D["coast"] = part("coast buoys", lambda: coast(h, snow, temp))
         hi = part("HRRR", lambda: hrrr(h, today)); D["spread"] = spread(D["fc"], D["nws"], hi, today)
         D["was"] = verify.yesterday(h, today, D["fc"])
         D["score"] = score(h, today, D["fc"], snow); verify.keep(h, today, D, snow); D["grade"] = part("grades", lambda: verify.grade(h["slug"])); D["trust"] = part("grades", lambda: verify.trust(h["slug"])); D["snow"] = snow[-45:]
+        D["versus"] = part("resort log", lambda: verify.versus(h["slug"], D["resort"]), [])
         D["season"] = {"powder": sum(s["in"] >= h["powder_in"] for s in spells), "spells": spells[:6]} if not old else old
         D["built"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
         D["hills"] = [{"name": x["name"], "url": "./" if j == 0 else page_of(j, x), "here": x is h} for j, x in enumerate(hills)]
