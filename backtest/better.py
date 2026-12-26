@@ -18,7 +18,7 @@ def table():
         J = json.loads((B.D / f"gefsd_{y}.json").read_text()); j = J["points"].index(st)
         for run, s in J["runs"].items():
             r = pd.Timestamp(run); third = (r - pd.Timestamp(y, 11, 1)).days % 3 == 0
-            A = {n: np.array([(s.get(str(h)) or {}).get(n, [np.nan] * 3)[j] for h in range(6, 385, 6)], float) for n in ("p", "ps", "t", "u", "v")}
+            A = {n: np.array([(s.get(str(h)) or {}).get(n, [np.nan] * 9)[j] for h in range(6, 385, 6)], float) for n in ("p", "ps", "t", "u", "v")}
             if np.isnan(A["p"]).any(): continue
             P = A["p"] / 25.4 * fac; S = A["ps"] / 25.4 * fac; cum = np.r_[0, np.cumsum(P)]; hh = np.arange(65) * 6; low = np.arange(64) * 6
             for k in range(15):

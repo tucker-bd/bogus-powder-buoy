@@ -43,7 +43,7 @@ print("  watch days          days  right  caught of all powder windows")
 for n, g in {"old rule": old, "+ falling": old & fall, "+ cold": old & cold, "+ both (hard gate)": old & fall & cold}.items():
     print(f"  {n:18s} {g.sum():5d}  {yb[g].mean():5.0%}  {yb[g].sum() / yb.sum():5.0%}")
 # Weights for the live page's trial line, added to the file nearterm.py writes (run that first)
-f = B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "450": "coast_sunvalley.json"}[B.STATION]
+f = B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "450": "coast_sunvalley.json", "365": "coast_bridger.json"}[B.STATION]
 X6 = pd.concat(sets["+ all"], axis=1); g6 = logit(X6[a].values, y[a].values); L = lambda q: float(np.log(q / (1 - q))); w0 = L(g6(np.zeros((1, 6)))[0])
 pack = lambda s: {b_: [round(float(s[0][b_]), 3), round(float(s[1][b_]), 3)] for b_ in IDS}
 c = json.loads(f.read_text()); c["trial"] = {"tend": pack(S1), "u": pack(S2), "v": pack(S3), "t": [round(float(T[tr].mean()), 2), round(float(T[tr].std()), 2)], "w": [round(w0, 4)] + [round(L(g6(np.eye(6)[[n]])[0]) - w0, 4) for n in range(6)]}

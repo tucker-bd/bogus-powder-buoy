@@ -3,7 +3,7 @@
 import json, urllib.request
 import pandas as pd
 from backtest import D, STATION
-LAT, LON, ELEV = {"978": (43.764, -116.098, 1942), "370": (45.005, -116.155, 1914), "450": (43.66, -114.40, 2557)}[STATION]
+LAT, LON, ELEV = {"978": (43.764, -116.098, 1942), "370": (45.005, -116.155, 1914), "450": (43.66, -114.40, 2557), "365": (45.817, -110.897, 2246)}[STATION]
 d = json.load(open(D / f"snotel_{STATION}.json"))[0]["data"]
 s = pd.DataFrame({e["stationElement"]["elementCode"]: pd.Series({v["date"]: v.get("value") for v in e["values"]}) for e in d}).astype(float)
 s.index = pd.to_datetime(s.index); x = s.diff(); x["T"] = s.TOBS.rolling(2).mean()

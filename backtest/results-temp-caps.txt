@@ -6,3 +6,7 @@
 6 in, days 1-3: 150 boldest calls (three hills) said 89%, happened 76% -> cap
 6 in, days 4-6: 150 boldest calls (three hills) said 80%, happened 64% -> cap
 6 in, days 7-9: 150 boldest calls (three hills) said 62%, happened 46% -> cap
+Bridger Bowl, 3 in, days 4-6: 50 boldest calls said 83%, happened 60% -> its limit
+Bridger Bowl, 3 in, days 7-9: 50 boldest calls said 64%, happened 48% -> its limit
+Bridger Bowl, 6 in, days 4-6: 50 boldest calls said 63%, happened 46% -> its limit
+Bridger Bowl, 6 in, days 7-9: 50 boldest calls said 40%, happened 26% -> its limit

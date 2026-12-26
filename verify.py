@@ -17,9 +17,9 @@ def yesterday(h, today, fc):
     r = load(LOG / f"{h['slug']}-full.json").get((today - dt.timedelta(1)).isoformat())
     return {d: v[:3] for d, v in r["days"].items()} if r and r.get("rule") == rule(h, fc) else None
 
-def keep_noaa(today, o):
-    """First NOAA outlook of each day, one file for all the hills, so it can be graded later."""
-    f = LOG / "noaa-outlook.json"; log = load(f)
+def keep_noaa(today, o, state):
+    """First NOAA outlook of each day, one file per state, so it can be graded later."""
+    f = LOG / ("noaa-outlook.json" if state == "Idaho" else f"noaa-outlook-{state.lower()}.json"); log = load(f)
     if today.isoformat() not in log: log[today.isoformat()] = o; dump(f, log)
 
 def versus(slug, r):

@@ -2,7 +2,8 @@
 import concurrent.futures as cf, datetime as dt, json, os, pathlib, urllib.error, urllib.request
 
 D = pathlib.Path(__file__).parent / "data"
-STATION = os.environ.get("STATION", "978")          # Idaho SNOTEL number: 978 Bogus Basin, 370 Brundage Reservoir, 450 Dollarhide Summit (Sun Valley)
+STATION = os.environ.get("STATION", "978")          # Idaho SNOTEL number: 978 Bogus Basin, 370 Brundage Reservoir, 450 Dollarhide Summit (Sun Valley), 365 Brackett Creek (Bridger Bowl, Montana)
+TRIPLET = f"{STATION}:{'MT' if STATION in ('365', '929') else 'ID'}:SNTL"
 BUOYS = ["51101", "51001", "51000", "46006", "46059", "46005", "46002", "46001", "46066", "46035",
          "51002", "51003", "51004", "46072", "46073", "46078", "46085", "46089", "46050", "46029", "46022", "46028",
          "46042", "46047", "46086"]
@@ -44,6 +45,6 @@ if __name__ == "__main__":
         for name, s in ex.map(job, jobs):
             if s == "404": missing.append(name)
     print(len(jobs), "files asked for;", len(missing), "not on the server:", " ".join(missing))
-    u = (f"https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={STATION}:ID:SNTL"
+    u = (f"https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets={TRIPLET}"
          f"&elements=WTEQ,SNWD,PREC,TOBS&duration=DAILY&beginDate=1999-10-01&endDate={NOW}")
     (D / f"snotel_{STATION}.json").write_bytes(get(u))

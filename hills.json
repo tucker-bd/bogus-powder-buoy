@@ -5,6 +5,11 @@
     "report": "https://bogusbasin.org/your-mountain/conditions-webcams/",
     "name": "Bogus Basin",
     "place": "Boise, Idaho",
+    "noaa": [
+      "IDAHO",
+      "Idaho",
+      "Idaho"
+    ],
     "lat": 43.764,
     "lon": -116.098,
     "elev_m": 1942,
@@ -103,6 +108,11 @@
     "report": "https://brundage.com/winter/",
     "name": "Brundage Mountain",
     "place": "McCall, Idaho",
+    "noaa": [
+      "IDAHO",
+      "Idaho",
+      "Idaho"
+    ],
     "lat": 45.005,
     "lon": -116.155,
     "elev_m": 1914,
@@ -201,6 +211,11 @@
     "report": "https://www.sunvalley.com/the-mountain/mountain-report",
     "name": "Sun Valley",
     "place": "Ketchum, Idaho",
+    "noaa": [
+      "IDAHO",
+      "Idaho",
+      "Idaho"
+    ],
     "lat": 43.66,
     "lon": -114.4,
     "elev_m": 2557,
@@ -291,6 +306,110 @@
       [380, 0.3148, 0.3368],
       [281, 0.4668, 0.4911],
       [428, 0.6774, 0.6822]
+    ]
+  },
+  {
+    "slug": "bridger",
+    "snowiest": "bridger-bowl",
+    "report": "https://bridgerbowl.com/weather/snow-report",
+    "name": "Bridger Bowl",
+    "place": "Bozeman, Montana",
+    "noaa": [
+      "W MONTANA",
+      "Montana",
+      "western Montana"
+    ],
+    "lat": 45.817,
+    "lon": -110.897,
+    "elev_m": 2246,
+    "tz": "America/Denver",
+    "snotel": "365:MT:SNTL",
+    "snotel_ft": 7370,
+    "powder_in": 6,
+    "fluff": [
+      [15, 10.0],
+      [20, 8.8],
+      [25, 7.2],
+      [28, 6.5],
+      [31, 6.2],
+      [99, 4.8]
+    ],
+    "normal_spans": [0.165, 0.358, 0.315],
+    "buoy": {
+      "id": "51101",
+      "where": "186 nautical miles northwest of Kauai",
+      "pop_ft": 15,
+      "drop": 0.5,
+      "windows": [
+        {
+          "from": 12,
+          "to": 14,
+          "pops": 39,
+          "hits": 6,
+          "luck": 0.18,
+          "note": "the Powder Buoy's own timing"
+        },
+        {
+          "from": 10,
+          "to": 16,
+          "pops": 39,
+          "hits": 12,
+          "luck": 0.38,
+          "note": "a wider window"
+        }
+      ]
+    },
+    "short": "Bridger",
+    "winters": 21,
+    "tested": "five",
+    "skill": "clearly through day 6 and slightly through day 9",
+    "verdict": "That’s a little worse than luck, so the dartboard wins this one. Hence the name.",
+    "station": "Brackett Creek station, about 5 miles north of the resort and close to mid-mountain height. The ridge can get a lot more snow",
+    "wet": {
+      "gfs05": 2.49,
+      "ncep_aigefs025": 3.06,
+      "ecmwf_ifs025": 1.9,
+      "gem_global": 1.81,
+      "ecmwf_aifs025": 2.23
+    },
+    "odds": {
+      "day": {
+        "3": [-3.5407, 5.9977, 1.0298, -2.5822],
+        "6": [-4.947, 5.6274, 0.9637, -1.3983],
+        "12": [-7.6589, 5.9264, 1.3892, -0.9997]
+      },
+      "span": [
+        [-5.0413, 4.9694],
+        [-3.4947, 3.0268],
+        [-2.1193, 1.4065]
+      ],
+      "cap": {
+        "3": [0.99, 1.0, 1.0, 1.0, 0.6, 0.6, 0.6, 0.48, 0.48, 0.48, 0.48, 0.48, 0.48, 0.48, 0.48],
+        "6": [0.93, 0.99, 0.99, 0.99, 0.46, 0.46, 0.46, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26, 0.26],
+        "12": [0.53, 0.93, 0.93, 0.93, 0.14, 0.14, 0.14, 0.12, 0.12, 0.12, 0.08, 0.08, 0.08, 0.08, 0.08]
+      },
+      "temp": {
+        "range": [-2.5, 1.39],
+        "day": {
+          "3": [-3.3027, 5.186, 0.4769, -1.0708, -0.2866, -0.0506, -1.3227, -0.7352],
+          "6": [-4.9708, 5.0381, 0.7863, -0.4776, -0.1453, -0.073, -1.866, -0.6543]
+        },
+        "span": [
+          [-5.0595, 4.5426, 0.0029, -0.0463, -1.7389, -0.6142],
+          [-3.5843, 2.9245, -0.2035, -0.1712, -0.3071, 0.1832]
+        ],
+        "cap": {
+          "3": [0.97, 0.99, 0.99, 0.99, 0.6, 0.6, 0.6, 0.48, 0.48, 0.48],
+          "6": [0.74, 0.76, 0.76, 0.76, 0.46, 0.46, 0.46, 0.26, 0.26, 0.26]
+        }
+      }
+    },
+    "trust": [
+      [3976, 0.0345, 0.0309],
+      [1132, 0.1575, 0.1652],
+      [335, 0.3052, 0.2836],
+      [152, 0.4602, 0.5395],
+      [61, 0.6815, 0.7869]
     ]
   }
 ]

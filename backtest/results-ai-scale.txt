@@ -1,3 +1,4 @@
 Bogus days 89 to match each: {'gfs05': np.float64(1.12), 'ecmwf_ifs025': np.float64(1.97), 'ecmwf_aifs025': np.float64(1.56)} -> use 1.55
 Brundage days 89 to match each: {'gfs05': np.float64(1.54), 'ecmwf_ifs025': np.float64(1.48), 'ecmwf_aifs025': np.float64(1.43)} -> use 1.48
 Sun Valley days 89 to match each: {'gfs05': np.float64(1.13), 'ecmwf_ifs025': np.float64(1.34), 'ecmwf_aifs025': np.float64(1.35)} -> use 1.27
+Bridger days 93 to match each: {'gfs05': np.float64(3.02), 'ecmwf_ifs025': np.float64(2.93), 'ecmwf_aifs025': np.float64(3.22)} -> use 3.06

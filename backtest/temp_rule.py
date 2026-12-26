@@ -5,7 +5,7 @@ import json, re, sys
 import numpy as np, pandas as pd
 import backtest as B
 from better import feats, table
-from odds import HILL, ROOT, YR, boot, cv, logit
+from odds import HILL, POOL, ROOT, YR, boot, cv, logit
 SP = ((0, 3), (3, 10))
 def spans():
     st = B.STATION; hr = pd.Series(B.hourly()).sort_index(); hr = hr.reindex(pd.date_range(hr.index[0], hr.index[-1], freq="h"))
@@ -13,7 +13,7 @@ def spans():
     for y in YR:
         J = json.loads((B.D / f"gefsd_{y}.json").read_text()); j = J["points"].index(st)
         for run, s in J["runs"].items():
-            r = pd.Timestamp(run); P, T = (np.array([s[str(h)].get(n, [np.nan] * 3)[j] for h in range(6, 385, 6)], float) for n in ("p", "t")); P = P / 25.4 * fac
+            r = pd.Timestamp(run); P, T = (np.array([s[str(h)].get(n, [np.nan] * 9)[j] for h in range(6, 385, 6)], float) for n in ("p", "t")); P = P / 25.4 * fac
             for n, (a, b) in enumerate(SP):
                 t = hr[r + pd.Timedelta(days=a + 1):r + pd.Timedelta(days=b)]
                 if not t.notna().mean() > .75: continue
@@ -30,12 +30,17 @@ def main():
         z = pd.DataFrame({"p": p, "y": y}); print("    " + z.groupby(pd.cut(z.p, [0, .2, .4, .6, .8, 1]), observed=True).agg(n=("y", "size"), said=("p", "mean"), happened=("y", "mean")).round(2).to_string().replace("\n", "\n    "))
     (B.D / f"temp_{B.STATION}.json").write_text(json.dumps(out))
 def join():
-    Q = pd.concat([pd.read_csv(B.D / f"temp_{s}.csv") for s in HILL]); O = json.loads((ROOT / "odds.json").read_text()); new = {s: json.loads((B.D / f"temp_{s}.json").read_text()) for s in HILL}
+    Q = pd.concat([pd.read_csv(B.D / f"temp_{s}.csv") for s in POOL]); O = json.loads((ROOT / "odds.json").read_text()); new = {s: json.loads((B.D / f"temp_{s}.json").read_text()) for s in HILL}
     for s in new: new[s]["cap"] = {"3": [], "6": []}
     for L in (3, 6):
         for a, z in ((0, 0), (1, 3), (4, 6), (7, 9)):
             i = Q[(Q.k >= a) & (Q.k <= z)].nlargest(150, f"p{L}"); c = round(float(i[f"h{L}"].mean()), 2); print(f"{L} in, days {a}-{z}: 150 boldest calls (three hills) said {i[f'p{L}'].mean():.0%}, happened {c:.0%} -> cap")
             for s in new: new[s]["cap"][str(L)] += [c] * (z - a + 1)
+    T = pd.read_csv(B.D / "temp_365.csv")          # Bridger Bowl: past day 3 its own 50 boldest calls came up 14 to 23 points short, so it gets its own, lower limits there
+    for L in (3, 6):
+        for a, z in ((4, 6), (7, 9)):
+            i = T[(T.k >= a) & (T.k <= z)].nlargest(50, f"p{L}"); c = round(float(i[f"h{L}"].mean()), 2); new["365"]["cap"][str(L)][a:z + 1] = [min(c, new["365"]["cap"][str(L)][a])] * (z + 1 - a); print(f"Bridger Bowl, {L} in, days {a}-{z}: 50 boldest calls said {i[f'p{L}'].mean():.0%}, happened {c:.0%} -> its limit")
+            q = O["365"]["cap"][str(L)]; q[a:] = [min(c, v) for v in q[a:]]          # and the water-only odds, days 10 to 15 included, can't go above it
     for s in O: O[s]["temp"] = new[s]
     (ROOT / "odds.json").write_text(json.dumps(O, indent=1) + "\n"); H = json.loads((ROOT / "hills.json").read_text())
     for h in H: q = O[h["snotel"].split(":")[0]]; h["odds"] = {k: q[k] for k in ("day", "span", "cap", "temp")}

@@ -1,0 +1,17 @@
+Bridger Bowl temperatures seen [-20.5, -1.1] C
+  box days 0-2: extra error cut from temperature +3.6% (95% +0.5% to +6.8%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  619  0.05      0.06
+    (0.2, 0.4]  103  0.28      0.23
+    (0.4, 0.6]   46  0.48      0.59
+    (0.6, 0.8]   27  0.70      0.78
+    (0.8, 1.0]   15  0.93      0.73
+  box days 3-9: extra error cut from temperature +1.1% (95% -0.6% to +2.4%)
+                  n  said  happened
+    p                              
+    (0.0, 0.2]  207  0.13      0.15
+    (0.2, 0.4]  334  0.29      0.29
+    (0.4, 0.6]  208  0.49      0.50
+    (0.6, 0.8]   54  0.68      0.67
+    (0.8, 1.0]   12  0.86      0.50

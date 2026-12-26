@@ -79,4 +79,4 @@ if __name__ == "__main__":
         out[f"normal{in_}"] = round(float(y[b].mean()), 3)
         if in_ == 6:
             q = p.quantile([.25, .9]).values; out["low"] = [round(float(q[0]), 3), round(float(y[b][p <= q[0]].mean()), 3)]; out["high"] = [round(float(q[1]), 3), round(float(y[b][p >= q[1]].mean()), 3)]
-    (B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "450": "coast_sunvalley.json"}[B.STATION]).write_text(json.dumps(out, indent=1) + "\n"); print(out)
+    (B.pathlib.Path(__file__).parent.parent / {"978": "coast_bogus.json", "370": "coast_brundage.json", "450": "coast_sunvalley.json", "365": "coast_bridger.json"}[B.STATION]).write_text(json.dumps(out, indent=1) + "\n"); print(out)

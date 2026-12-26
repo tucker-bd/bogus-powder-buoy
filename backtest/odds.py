@@ -9,7 +9,7 @@ import numpy as np, pandas as pd
 import backtest as B
 
 ROOT = pathlib.Path(__file__).parent.parent
-HILL = {"978": "Bogus", "370": "Brundage", "450": "Sun Valley"}
+HILL = {"978": "Bogus", "370": "Brundage", "450": "Sun Valley", "365": "Bridger Bowl"}; POOL = ("978", "370", "450")          # POOL sets the limits on bold calls; Bridger Bowl was added later and uses the same ones
 YR = list(range(2020, 2026)); LEV = (3, 6, 12); SPANS = ((0, 3), (3, 10), (10, 16))
 rng = np.random.default_rng(13)
 
@@ -85,7 +85,7 @@ def main():
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["join"]:
-        Q = pd.concat([pd.read_csv(B.D / f"odds_{s}.csv") for s in HILL]); print("All three hills together, 6 in, odds given on winters the rule had not seen (nearby days share storms, so these counts overstate the evidence)")
+        Q = pd.concat([pd.read_csv(B.D / f"odds_{s}.csv") for s in POOL]); print("All three hills together, 6 in, odds given on winters the rule had not seen (nearby days share storms, so these counts overstate the evidence)")
         for a, z in ((0, 3), (4, 6), (7, 9), (10, 14)):
             i = Q[(Q.k >= a) & (Q.k <= z)]; g = i.groupby(pd.cut(i.p6, [0, .1, .25, .4, .55, .7, 1]), observed=True).agg(n=("h6", "size"), said=("p6", "mean"), happened=("h6", "mean")).round(2); print(f"days {a}-{z}\n{g.to_string()}")
         O = {s: json.loads((B.D / f"odds_{s}.json").read_text()) for s in HILL}

@@ -1,0 +1,42 @@
+== Bridger Bowl: GEFS gauge/model by winter 2020: 2.42 2021: 2.61 2022: 2.32 2023: 2.36 2024: 2.61 2025: 2.62; factors used {'gfs05': np.float64(2.49), 'ecmwf_ifs025': np.float64(1.9), 'gem_global': np.float64(1.81), 'ecmwf_aifs025': np.float64(2.23)}
+ 3 in: normal day 24.1%
+   days 0-0: error cut +27.2% (95% +20.2% to +38.1%)  highest odds given 99%
+   days 1-3: error cut +28.6% (95% +22.1% to +34.5%)  highest odds given 100%
+   days 4-6: error cut +16.7% (95% +13.1% to +20.3%)  highest odds given 91%
+   days 7-9: error cut +6.5% (95% +4.5% to +8.5%)  highest odds given 67%
+   days 10-12: error cut +1.7% (95% +1.2% to +2.3%)  highest odds given 58%
+   days 13-14: error cut -0.8% (95% -3.1% to +1.4%)  highest odds given 43%
+ 6 in: normal day 9.6%
+   days 0-0: error cut +16.8% (95% +12.7% to +22.5%)  highest odds given 93%
+   days 1-3: error cut +25.5% (95% +12.3% to +37.8%)  highest odds given 99%
+   days 4-6: error cut +11.0% (95% +5.4% to +16.3%)  highest odds given 75%
+   days 7-9: error cut +3.3% (95% +0.9% to +5.3%)  highest odds given 49%
+   days 10-12: error cut +1.2% (95% -0.9% to +2.7%)  highest odds given 40%
+   days 13-14: error cut -0.8% (95% -2.8% to +1.1%)  highest odds given 33%
+   when it said... (days 0-9)
+                     n  said  happened
+     p                                
+     (0.0, 0.05]  1171  0.02      0.02
+     (0.05, 0.1]   770  0.07      0.09
+     (0.1, 0.2]    491  0.14      0.15
+     (0.2, 0.35]   192  0.26      0.23
+     (0.35, 0.5]    55  0.42      0.49
+     (0.5, 1.0]     42  0.66      0.62
+   when it said... (days 10-14)
+                    n  said  happened
+     p                               
+     (0.0, 0.05]   64  0.04      0.05
+     (0.05, 0.1]  700  0.08      0.09
+     (0.1, 0.2]   522  0.13      0.12
+     (0.2, 0.35]   36  0.25      0.11
+     (0.35, 0.5]    2  0.40      0.50
+ 12 in: normal day 1.5%
+   days 0-0: error cut +27.2% (95% +5.7% to +35.0%)  highest odds given 53%
+   days 1-3: error cut -1.2% (95% -29.3% to +15.1%)  highest odds given 93%
+   days 4-6: error cut +3.0% (95% -1.0% to +5.3%)  highest odds given 28%
+   days 7-9: error cut -0.3% (95% -3.5% to +1.1%)  highest odds given 13%
+   days 10-12: error cut -0.6% (95% -4.5% to +0.3%)  highest odds given 12%
+   days 13-14: error cut -0.7% (95% -5.3% to +0.5%)  highest odds given 9%
+ 6 in at least once, days 0-2: normal 15%, error cut +32.1% (95% +22.3% to +42.4%), odds given 0% to 99%
+ 6 in at least once, days 3-9: normal 34%, error cut +9.8% (95% +0.3% to +18.2%), odds given 4% to 78%
+ 6 in at least once, days 10-15: normal 29%, error cut -0.6% (95% -3.5% to +1.8%), odds given 16% to 54%
