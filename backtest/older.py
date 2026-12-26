@@ -9,7 +9,7 @@ import json, sys
 import numpy as np, pandas as pd
 import backtest as B
 from better import feats, table
-from odds import HILL, YR, logit, use
+from odds import HILL, POOL, YR, logit, use
 OLD = list(range(2004, 2020)); NINO = (2009, 2015, 2023); rng = np.random.default_rng(5)
 def old():
     st = B.STATION; hr = pd.Series(B.hourly()).sort_index(); hr = hr.reindex(pd.date_range(hr.index[0], hr.index[-1], freq="h")); hh = np.arange(41) * 6; low = hh[:-1]
@@ -21,7 +21,7 @@ def old():
         J = json.loads(f.read_text()); j = J["points"].index(st)
         for run, s in J["runs"].items():
             r = pd.Timestamp(run); P = np.array([s[str(h)]["p"][j] for h in range(6, 241, 6)]) / 25.4; hu = np.arange(12, 241, 12)
-            U = {n: np.interp(low + 6, hu, [s.get(str(h), {}).get(n, [np.nan] * 3)[j] for h in hu]) for n in "tuv"}; runs.append((y, r, P, U)); cum = np.r_[0, np.cumsum(P)]
+            U = {n: np.interp(low + 6, hu, [s.get(str(h), {}).get(n, [np.nan] * 9)[j] for h in hu]) for n in "tuv"}; runs.append((y, r, P, U)); cum = np.r_[0, np.cumsum(P)]
             for k in range(3):
                 q = r + pd.Timedelta(days=k)
                 if q in g.index: bal.append((np.interp(24 * k + 32, hh, cum) - np.interp(24 * k + 8, hh, cum), g[q]))
@@ -44,12 +44,12 @@ def main():
         for n, Z in (("all", X), ("wind", XW), ("south", XS)): Q.loc[i, n] = use(logit(Z[~i], y[~i]), Z[i])
     Q["hill"] = HILL[B.STATION]; Q.to_csv(B.D / f"older_{B.STATION}.csv", index=False); print(HILL[B.STATION], f"old forecasts {(~new).sum()}, water scaled {fac:.2f}x, matches the gauge {cor:.2f}")
 def join():
-    Q = pd.concat([pd.read_csv(B.D / f"older_{s}.csv") for s in HILL], ignore_index=True)
+    Q = pd.concat([pd.read_csv(B.D / f"older_{s}.csv") for s in POOL], ignore_index=True)
     def line(D, new, old):
         ys = np.unique(D.y); z = pd.DataFrame({"y": D.y, "e": (D[old] - D.h) ** 2 - (D[new] - D.h) ** 2, "b": (D.avg - D.h) ** 2}).groupby("y").sum(); e, b = z.e.values, z.b.values
         s = [e[j].sum() / b[j].sum() for j in (rng.choice(len(ys), len(ys)) for _ in range(3000))] if len(ys) > 3 else [np.nan]
         return f"{e.sum() / b.sum():+.1%}" + (f" (95% {np.percentile(s, 2.5):+.1%} to {np.percentile(s, 97.5):+.1%})" if len(ys) > 3 else "") + f", better in {(e > 0).sum()} of {len(ys)} winters"
-    def each(D, new, old): return "".join(f"\n     {h:11s}{line(D[D.hill == h], new, old)}" for h in HILL.values())
+    def each(D, new, old): return "".join(f"\n     {h:11s}{line(D[D.hill == h], new, old)}" for h in [HILL[s] for s in POOL])
     o, n = Q[Q.y < 2020], Q[Q.y >= 2020]; print("A  today's rule on winters it never saw, error cut against guessing the average\n   old winters", line(o, "six", "avg") + each(o, "six", "avg"), "\n   recent winters", line(n, "six", "avg"))
     for w in NINO: d = Q[Q.y == w]; print(f"   strong El Nino {w}-{(w + 1) % 100:02d}: {line(d, 'six', 'avg')}; said {d.six.mean():.1%}, happened {d.h.mean():.1%}" + "".join(f"; {h} {q.six.mean():.0%}/{q.h.mean():.0%}" for h, q in d.groupby("hill")))
     print("   said vs happened, old winters\n    ", o.groupby(pd.cut(o.six, [0, .1, .25, .4, .55, 1]), observed=True).agg(n=("h", "size"), said=("six", "mean"), happened=("h", "mean")).round(3).to_string().replace("\n", "\n     "))

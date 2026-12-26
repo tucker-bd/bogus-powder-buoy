@@ -66,6 +66,7 @@ Uses Brackett Creek (365, Montana), 7,370 ft, about 5 miles north and close to m
 - The boldest calls past day 3 came up 14 to 23 points short, so 6-inch odds stop at 46% on days 4 to 6 and 26% after that. As with the other limits, that was decided after seeing the same winters. The Idaho hills' odds and limits didn't change.
 - The models run much drier here than in Idaho (NOAA's needs multiplying by 2.49), but steadily so: 2.32 to 2.62 in every winter.
 - AIGEFS is matched using the close-up GFS's own long-run factor (`ai_scale.py`), because the half-degree factor doesn't fit the close-up model at this spot.
+- Older winters, 2004-05 to 2019-20 (`older.py`): a rule fit only on the recent winters beat guessing the average in all 16, with 13% less error (10 to 16), and its average odds matched (said 11%, happened 11%). Before limits, calls over 55% ran high (said 70%, happened 47%), as in Idaho. Fitting on the older winters too (+0.3%) or adding wind direction (-0.3%) made no clear difference, so neither is used.
 - The Oregon and Washington buoys scored 0.57 (0.49 to 0.64; 0.5 is a coin flip), so the coast watch is left off the page.
 - Hawaii pops did no better than luck: 15% against 18% (12 to 14 days), 31% against 38% (10 to 16 days), 39 pops.
 - Bridger Bowl's terms of use don't allow scripts to read its site, so the page links to its snow report and nothing is collected from it.
